@@ -1,0 +1,5147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[0기 00제대] 경찰버스 탑재 장비 안내 2.0</title>
+  <style>
+    /* ==================== 디자인 토큰 및 테마 (라이트 / 야간 다크 모드) ==================== */
+    :root {
+      --navy: #0b1d3a;
+      --navy-mid: #162f59;
+      --navy-dark: #071326;
+      --blue: #1d4ed8;
+      --blue-hover: #1e40af;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --yellow: #facc15;
+      --yellow-hover: #eab308;
+      --yellow-soft: #fefce8;
+      --yellow-border: #fde68a;
+      --emerald: #10b981;
+      --emerald-hover: #059669;
+      --teal: #0d9488;
+      --teal-hover: #0f766e;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --amber: #d97706;
+
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.28);
+
+      /* 기본 밀도: 컴팩트 */
+      --main-pad: 8px;
+      --section-gap: 8px;
+      --card-pad: 8px 10px;
+      --list-gap: 6px;
+      --item-pad: 8px 10px;
+    }
+
+    /* 여유롭게 보기 모드 */
+    body.density-normal {
+      --main-pad: 12px;
+      --section-gap: 12px;
+      --card-pad: 12px 14px;
+      --list-gap: 9px;
+      --item-pad: 11px 12px;
+    }
+
+    /* 야간 작전용 다크 모드 */
+    body.dark-mode {
+      --bg: #08101e;
+      --card: #111c30;
+      --card-sub: #17253e;
+      --border: #243656;
+      --border-strong: #334b73;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --blue-soft: #172a4f;
+      --blue-border: #2d4c85;
+      --yellow-soft: #2b2410;
+      --yellow-border: #665117;
+      --red-soft: #31151b;
+      --red-border: #6b2230;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Segoe UI', sans-serif;
+      line-height: 1.4;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    body {
+      padding-bottom: 64px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* ==================== 접속 전 보안 비밀번호 잠금 화면 ==================== */
+    body.locked {
+      overflow: hidden;
+      padding-bottom: 0;
+    }
+
+    body.locked .app-header,
+    body.locked .main-wrap {
+      display: none;
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: linear-gradient(160deg, #071326 0%, #0b1d3a 55%, #162f59 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lock-screen.hidden {
+      display: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 24px 20px 20px 20px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lock-card.shake {
+      animation: lockShake 0.36s ease;
+    }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .lock-emblem {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--navy);
+      border: 2px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(11, 29, 58, 0.25);
+    }
+
+    .lock-title-wrap {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lock-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .lock-subtitle {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .lock-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lock-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 11px 42px 11px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--card-sub);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .lock-input:focus {
+      border-color: var(--blue);
+      background: var(--card);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+    }
+
+    .lock-eye-btn {
+      position: absolute;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .lock-eye-btn:hover {
+      background: var(--border);
+    }
+
+    .lock-error {
+      display: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red);
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .lock-error.show {
+      display: block;
+    }
+
+    .lock-remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 2px;
+    }
+
+    .lock-remember input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .lock-submit-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--yellow);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(11, 29, 58, 0.25);
+      transition: background 0.15s;
+    }
+
+    .lock-submit-btn:hover {
+      background: var(--navy-mid);
+    }
+
+    body.dark-mode .lock-submit-btn {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    /* ==================== 슬림 1줄 상단 고정 헤더 ==================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(7, 19, 38, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 50px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .unit-badge:hover {
+      background: var(--yellow-hover);
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-header-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-header-share:hover {
+      background: var(--teal-hover);
+    }
+
+    .btn-header-settings {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      background: #1e3a5f;
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-header-settings:hover {
+      background: #274a78;
+    }
+
+    /* ==================== 메인 컨테이너 ==================== */
+    .main-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--main-pad);
+      display: flex;
+      flex-direction: column;
+      gap: var(--section-gap);
+    }
+
+    /* ==================== 1. 최상단 내·외부 통합 즉시 검색 ==================== */
+    .top-search-card {
+      background: var(--card);
+      border: 1.5px solid var(--blue-border);
+      border-radius: var(--radius-lg);
+      padding: var(--card-pad);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .top-search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .top-search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--blue);
+      pointer-events: none;
+    }
+
+    .top-search-input {
+      width: 100%;
+      padding: 8px 70px 8px 32px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--card-sub);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .top-search-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .top-search-input:focus {
+      border-color: var(--blue);
+      background: var(--card);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    }
+
+    .btn-clear-top-search {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--border);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn-clear-top-search.show {
+      display: inline-flex;
+    }
+
+    /* 즉시 검색 결과 패널 */
+    .global-search-panel {
+      display: none;
+      flex-direction: column;
+      border: 1px solid var(--blue-border);
+      border-radius: 9px;
+      background: var(--card-sub);
+      overflow: hidden;
+    }
+
+    .global-search-panel.open {
+      display: flex;
+    }
+
+    .gs-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      background: var(--blue-soft);
+      border-bottom: 1px solid var(--blue-border);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .gs-counts {
+      font-size: 11px;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    body.dark-mode .gs-counts { color: #93c5fd; }
+
+    .gs-list {
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gs-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gs-item:last-child { border-bottom: none; }
+    .gs-item:hover { background: var(--blue-soft); }
+
+    .gs-item-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .gs-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .gs-tab-badge {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .gs-tab-badge.inner { background: var(--navy); color: var(--yellow); }
+    .gs-tab-badge.outer { background: var(--teal); color: #ffffff; }
+
+    .gs-zone-badge {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      white-space: nowrap;
+    }
+
+    body.dark-mode .gs-zone-badge { color: #93c5fd; }
+
+    .gs-cat-text {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .gs-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gs-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .gs-qty {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.dark-mode .gs-qty { color: #93c5fd; }
+
+    .gs-note {
+      font-size: 11px;
+      color: #b45309;
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      align-self: flex-start;
+    }
+
+    body.dark-mode .gs-note { color: #fde047; }
+
+    .gs-go-btn {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 5px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    body.dark-mode .gs-go-btn { color: #93c5fd; }
+
+    .gs-empty {
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--card);
+    }
+
+    mark.search-hl {
+      background: #fef08a;
+      color: #0b1d3a;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 800;
+    }
+
+    /* ==================== 2. 컴팩트 탭 & 빠른 복사 바 + 3. 슬림 요약/구분 필터 ==================== */
+    .nav-control-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 7px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tab-copy-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      background: var(--card-sub);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 8px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(11, 29, 58, 0.2);
+    }
+
+    body.dark-mode .tab-btn.active { background: var(--blue); }
+
+    .tab-count {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--border);
+      color: var(--text-sub);
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--yellow);
+      color: var(--navy);
+    }
+
+    .quick-copy-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-quick-text {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn-quick-text:hover { background: var(--yellow-hover); }
+
+    .btn-quick-img {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn-quick-img:hover { background: var(--emerald-hover); }
+
+    .scope-mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .scope-mini-badge:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* 슬림 1줄 요약 및 구분 필터 스트립 */
+    .kpi-cat-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding-top: 2px;
+      scrollbar-width: none;
+    }
+
+    .kpi-cat-strip::-webkit-scrollbar { display: none; }
+
+    .kpi-total-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .kpi-total-pill strong { color: var(--yellow); }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--card-sub);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .cat-pill.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .cat-pill-num {
+      font-weight: 800;
+      opacity: 0.9;
+    }
+
+    /* ==================== 4. 접기/펼치기 가능한 터치형 버스 배치도 카드 ==================== */
+    .card-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      scroll-margin-top: 58px;
+    }
+
+    .diagram-header {
+      padding: 8px 10px;
+      background: var(--card-sub);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .diagram-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .diagram-header-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini-chip {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .btn-mini-chip.dimmed { opacity: 0.5; }
+
+    .diagram-collapsible { display: block; }
+    .diagram-collapsible.collapsed { display: none; }
+
+    .diagram-body {
+      padding: 8px 10px;
+      background: var(--card);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .svg-hotspot {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .svg-hotspot:hover { filter: brightness(1.06); }
+    .svg-hotspot.selected { filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.95)); }
+
+    /* 위치 빠른 선택 칩 */
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 6px 10px;
+      border-top: 1px solid var(--border);
+      background: var(--card-sub);
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar { display: none; }
+
+    .zone-chip {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--card);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .zone-chip.has-equip {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+
+    body.dark-mode .zone-chip.has-equip { color: #93c5fd; }
+
+    .zone-chip.active {
+      background: var(--yellow);
+      color: var(--navy);
+      border-color: #ca8a04;
+    }
+
+    .zone-chip.all-active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    body.dark-mode .zone-chip.all-active {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    /* 선택 구역 요약 바 */
+    .zone-detail-box {
+      padding: 7px 10px;
+      background: var(--blue-soft);
+      border-top: 1px solid var(--blue-border);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .zone-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .zone-detail-heading {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .zone-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .zone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .zone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--blue-border);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11.5px;
+    }
+
+    .zone-pill-qty { font-weight: 800; color: var(--blue); }
+    body.dark-mode .zone-pill-qty { color: #93c5fd; }
+
+    .zone-pill-note {
+      font-size: 10.5px;
+      background: var(--yellow-soft);
+      color: #b45309;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    body.dark-mode .zone-pill-note { color: #fde047; }
+
+    .btn-zone-add {
+      background: var(--card);
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    body.dark-mode .btn-zone-add { color: #93c5fd; border-color: #60a5fa; }
+
+    /* ==================== 5. 탑재 장비 목록 (모바일 컴팩트 2행 카드 / 데스크탑 6열 표) ==================== */
+    .list-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .list-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px;
+      gap: 8px;
+    }
+
+    .list-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .count-pill {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--border);
+      color: var(--text-sub);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .btn-open-add {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .btn-open-add:hover { background: var(--blue-hover); }
+
+    .desktop-table-head { display: none; }
+
+    .equip-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--list-gap);
+    }
+
+    /* 모바일 컴팩트 2행 카드 */
+    .equip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--item-pad);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s;
+    }
+
+    .equip-card:hover { border-color: var(--blue-border); }
+
+    /* 1행: 구분배지 + 위치📍/입력 + 장비명입력 + 삭제✕ */
+    .equip-row-1 {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cat-개인물품 { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .cat-개인장비 { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .cat-일반장비 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .cat-재난장비 { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .cat-화학장비 { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .cat-구조장비 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+
+    body.dark-mode .cat-개인물품 { background: #1e293b; color: #cbd5e1; border-color: #334155; }
+    body.dark-mode .cat-개인장비 { background: #1e1b4b; color: #a5b4fc; border-color: #3730a3; }
+    body.dark-mode .cat-일반장비 { background: #172554; color: #93c5fd; border-color: #1e40af; }
+    body.dark-mode .cat-재난장비 { background: #450a0a; color: #fca5a5; border-color: #991b1b; }
+    body.dark-mode .cat-화학장비 { background: #451a03; color: #fcd34d; border-color: #92400e; }
+    body.dark-mode .cat-구조장비 { background: #022c22; color: #6ee7b7; border-color: #065f46; }
+
+    .zone-pill-edit {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 6px;
+      padding: 1px 4px 1px 3px;
+      max-width: 90px;
+      flex-shrink: 0;
+    }
+
+    .btn-locate {
+      font-size: 11px;
+      padding: 2px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .zone-input {
+      width: 100%;
+      min-width: 24px;
+      max-width: 68px;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--blue);
+      outline: none;
+      padding: 1px 2px;
+    }
+
+    body.dark-mode .zone-input { color: #93c5fd; }
+
+    .name-input {
+      flex: 1;
+      min-width: 0;
+      padding: 4px 6px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      outline: none;
+    }
+
+    .name-input:hover { border-color: var(--border); }
+    .name-input:focus { border-color: var(--blue); background: var(--card-sub); }
+
+    .btn-delete-x {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--red);
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      flex-shrink: 0;
+    }
+
+    /* 2행: 수량 −/입력/+ 스테퍼 + 비고 입력 */
+    .equip-row-2 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .btn-step {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-step-minus {
+      background: var(--card-sub);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-step-plus {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .qty-input {
+      width: 50px;
+      height: 26px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--card-sub);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    body.dark-mode .qty-input { color: #93c5fd; }
+    .qty-input:focus { border-color: var(--blue); background: var(--card); }
+
+    .note-input {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      color: var(--text);
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-border);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .note-input::placeholder { color: var(--text-muted); }
+    .note-input:focus { border-color: var(--amber); background: var(--card); }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 28px 14px;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 13px;
+    }
+
+    /* ==================== 우측 상단 ⚙️ 설정 서랍 (Settings Drawer) ==================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(7, 19, 38, 0.58);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .settings-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 56;
+      width: min(336px, 88vw);
+      background: var(--card);
+      color: var(--text);
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.28);
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .settings-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .drawer-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .drawer-sec-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .setting-label {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .setting-label strong {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .setting-label span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    /* 토글 스위치 */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--border-strong);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider { background-color: var(--blue); }
+    .switch input:checked + .slider:before { transform: translateX(18px); }
+
+    .drawer-menu-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .drawer-menu-btn:hover { border-color: var(--blue); }
+
+    .drawer-menu-btn.danger {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .btn-help-open {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-help-open:hover { background: var(--blue-hover); }
+
+    /* 설정 서랍 맨 하단 [문의] 고정 영역 */
+    .drawer-inquiry-foot {
+      padding: 11px 14px 13px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--card-sub);
+      flex-shrink: 0;
+    }
+
+    .inquiry-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .inquiry-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    body.dark-mode .inquiry-label { color: #93c5fd; }
+
+    .inquiry-text {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: keep-all;
+    }
+
+    /* ==================== [도움말] 목차형 인터랙티브 가이드 ==================== */
+    .help-toc-intro {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-weight: 600;
+    }
+
+    body.dark-mode .help-toc-intro { color: #bfdbfe; }
+
+    .help-toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .help-toc-card {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .help-toc-card:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .help-toc-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .help-toc-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .help-toc-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .help-toc-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .help-toc-arrow {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    body.dark-mode .help-toc-arrow { color: #93c5fd; }
+
+    /* 상세 가이드 화면 */
+    .help-detail-view {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .help-detail-view.active { display: flex; }
+    .help-toc-view.hidden { display: none; }
+
+    .help-detail-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-help-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--card-sub);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-help-back:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .help-topic-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .help-detail-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .help-detail-illust {
+      width: 100%;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .help-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .help-step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .help-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .help-step-content {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .ui-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      vertical-align: baseline;
+    }
+
+    .ui-chip.yellow {
+      background: var(--yellow);
+      color: var(--navy);
+      border-color: #eab308;
+    }
+
+    .ui-chip.green {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald-hover);
+    }
+
+    .ui-chip.teal {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal-hover);
+    }
+
+    body.dark-mode .ui-chip { color: #93c5fd; }
+    body.dark-mode .ui-chip.yellow { color: var(--navy); }
+    body.dark-mode .ui-chip.green,
+    body.dark-mode .ui-chip.teal { color: #ffffff; }
+
+    .help-tip-box {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-border);
+      font-size: 12px;
+      color: #92400e;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    body.dark-mode .help-tip-box { color: #fde047; }
+
+    .help-detail-pager {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-pager {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card-sub);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .btn-pager:hover:not(:disabled) {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .btn-pager:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ==================== 모달 공통 ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-box.wide { max-width: 680px; }
+    .modal-box.narrow { max-width: 380px; }
+
+    .modal-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-head.teal { background: var(--teal); }
+    .modal-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .modal-head p { margin: 2px 0 0 0; font-size: 11.5px; color: #cbd5e1; }
+
+    .modal-close {
+      color: #cbd5e1;
+      font-size: 17px;
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+
+    .modal-close:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .modal-foot {
+      padding: 10px 16px;
+      background: var(--card-sub);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-label { font-size: 12px; font-weight: 800; color: var(--text-sub); }
+
+    .form-field {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--card);
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .form-field:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+    }
+
+    .preset-zones { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 2px; }
+    .preset-label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .preset-btn {
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--card-sub);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .btn-primary { background: var(--blue); color: #ffffff; font-weight: 800; font-size: 12.5px; padding: 9px 14px; border-radius: 9px; white-space: nowrap; }
+    .btn-emerald { background: var(--emerald); color: #ffffff; font-weight: 800; font-size: 12.5px; padding: 9px 14px; border-radius: 9px; white-space: nowrap; }
+    .btn-teal { background: var(--teal); color: #ffffff; font-weight: 800; font-size: 12.5px; padding: 9px 14px; border-radius: 9px; white-space: nowrap; }
+    .btn-yellow { background: var(--yellow); color: var(--navy); font-weight: 800; font-size: 12.5px; padding: 9px 14px; border-radius: 9px; white-space: nowrap; }
+    .btn-danger { background: var(--red); color: #ffffff; font-weight: 800; font-size: 12.5px; padding: 9px 14px; border-radius: 9px; white-space: nowrap; }
+    .btn-secondary { background: var(--border); color: var(--text-sub); font-weight: 700; font-size: 12.5px; padding: 9px 13px; border-radius: 9px; white-space: nowrap; }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--card-sub);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .modal-tab-btn {
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .modal-tab-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    body.dark-mode .modal-tab-btn.active { background: var(--blue); border-color: var(--blue); }
+
+    .info-box { padding: 10px 12px; border-radius: 9px; font-size: 12px; line-height: 1.5; }
+    .info-box.teal { background: #f0fdfa; border: 1px solid #99f6e4; color: #134e4a; }
+    .info-box.amber { background: var(--yellow-soft); border: 1px solid var(--yellow-border); color: #92400e; }
+    .info-box.blue { background: var(--blue-soft); border: 1px solid var(--blue-border); color: #1e3a8a; }
+
+    body.dark-mode .info-box.teal { background: #0f2e2b; border-color: #115e59; color: #99f6e4; }
+    body.dark-mode .info-box.amber { color: #fde047; }
+    body.dark-mode .info-box.blue { color: #bfdbfe; }
+
+    .mono-textarea {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      background: var(--card-sub);
+      color: var(--text);
+      resize: none;
+      outline: none;
+    }
+
+    .share-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+    .sync-summary-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sync-meta-row { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; }
+    .sync-counts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding-top: 7px; border-top: 1px solid var(--border); }
+    .sync-count-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+
+    .status-banner { padding: 9px 14px; font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .status-banner.ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .status-banner.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+
+    .preview-opt-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--card-sub);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .modal-diagram-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--blue-border);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preview-img-wrap { background: var(--bg); padding: 12px; overflow-y: auto; text-align: center; }
+    .preview-img-wrap img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-md); background: #ffffff; }
+
+    /* ==================== 토스트 알림 ==================== */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transition: all 0.22s ease;
+      max-width: 92vw;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); flex-shrink: 0; }
+
+    /* ==================== 반응형 확장 ==================== */
+    @media (min-width: 640px) {
+      .tab-copy-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .tab-bar { min-width: 260px; }
+      .quick-copy-row { flex: 1; justify-content: flex-end; }
+      .btn-quick-text, .btn-quick-img { flex: 0 1 auto; padding: 8px 13px; }
+    }
+
+    @media (min-width: 820px) {
+      .header-inner { padding: 9px 16px; }
+      .app-title { font-size: 15.5px; }
+
+      .desktop-table-head {
+        display: grid;
+        grid-template-columns: 78px 124px 1.25fr 122px 1.2fr 48px;
+        gap: 8px;
+        padding: 7px 10px;
+        background: var(--border);
+        border-radius: 8px;
+        font-size: 11.5px;
+        font-weight: 800;
+        color: var(--text);
+        align-items: center;
+      }
+
+      .equip-card {
+        display: grid;
+        grid-template-columns: 78px 124px 1.25fr 122px 1.2fr 48px;
+        gap: 8px;
+        align-items: center;
+        padding: 6px 10px;
+      }
+
+      .equip-row-1,
+      .equip-row-2 {
+        display: contents;
+      }
+
+      /* 데스크탑 6열 순서 정렬: 구분(1) 위치(2) 장비명(3) 수량(4) 비고(5) 삭제(6) */
+      .equip-card .cat-badge { order: 1; justify-self: center; }
+      .equip-card .zone-pill-edit { order: 2; max-width: 100%; }
+      .equip-card .zone-input { max-width: 100%; }
+      .equip-card .name-input { order: 3; }
+      .equip-card .qty-stepper { order: 4; justify-content: center; }
+      .equip-card .note-input { order: 5; }
+      .equip-card .btn-delete-x { order: 6; justify-self: center; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- ==================== 접속 전 보안 비밀번호 잠금 화면 ==================== -->
+  <div id="lockScreen" class="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div id="lockCard" class="lock-card">
+      <div class="lock-emblem" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <circle cx="12" cy="11" r="2.5" fill="#facc15"></circle>
+        </svg>
+      </div>
+
+      <div class="lock-title-wrap">
+        <h2 id="lockTitle" class="lock-title">경찰버스 탑재 장비 안내</h2>
+        <p class="lock-subtitle">관계자 전용 보안 접속 · 비밀번호를 입력해 주세요</p>
+      </div>
+
+      <form class="lock-form" onsubmit="handleUnlockSubmit(event)">
+        <div class="lock-input-wrap">
+          <input
+            id="lockPasswordInput"
+            type="password"
+            class="lock-input"
+            placeholder="비밀번호 입력"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            id="lockEyeBtn"
+            type="button"
+            class="lock-eye-btn"
+            onclick="toggleLockPassword()"
+            title="비밀번호 보기/숨기기"
+            aria-label="비밀번호 보기/숨기기"
+          >👁️</button>
+        </div>
+
+        <div id="lockErrorMsg" class="lock-error" role="alert">
+          비밀번호가 일치하지 않습니다. 다시 확인해 주세요.
+        </div>
+
+        <label class="lock-remember">
+          <input id="lockRememberCheck" type="checkbox" checked />
+          <span>이 기기에서 로그인 유지</span>
+        </label>
+
+        <button type="submit" class="lock-submit-btn">
+          <span>🔓</span>
+          <span>접속하기</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 슬림 1줄 상단 고정 헤더 ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <circle cx="12" cy="11" r="2.4" fill="#facc15"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <button type="button" class="unit-badge" onclick="openUnitModal()" title="소속 부대명 변경">
+            <span id="unitNameDisplay">[0기 00제대]</span>
+            <span>✏️</span>
+          </button>
+          <h1 class="app-title">경찰버스 탑재 장비</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header-share" onclick="openShareModal('send')">
+          <span>🔗</span>
+          <span>공유</span>
+        </button>
+        <button type="button" class="btn-header-settings" onclick="openSettingsDrawer()">
+          <span>⚙️</span>
+          <span>설정</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 본문 ==================== -->
+  <main class="main-wrap">
+
+    <!-- 1. 최상단 내·외부 통합 즉시 검색 바 -->
+    <section class="top-search-card" aria-label="내·외부 통합 즉시 검색">
+      <div class="top-search-input-wrap">
+        <span class="top-search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="searchInput"
+          type="text"
+          class="top-search-input"
+          placeholder="장비명·위치·비고 즉시 검색... (내·외부 통합)"
+          oninput="handleSearchInput()"
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" type="button" class="btn-clear-top-search" onclick="clearSearch()" title="검색어 지우기">
+          ✕ 지우기
+        </button>
+      </div>
+
+      <div id="globalSearchPanel" class="global-search-panel" aria-live="polite">
+        <div class="gs-header">
+          <span>⚡ 내·외부 통합 검색 결과</span>
+          <span id="gsCounts" class="gs-counts">총 0건</span>
+        </div>
+        <div id="gsResultList" class="gs-list"></div>
+      </div>
+    </section>
+
+    <!-- 2. 컴팩트 탭 & 빠른 복사 바 + 3. 슬림 1줄 요약 및 구분 필터 스트립 -->
+    <section class="nav-control-card">
+      <div class="tab-copy-row">
+        <div class="tab-bar">
+          <button id="tabInnerBtn" type="button" class="tab-btn active" onclick="switchTab('inner')">
+            <span>🚌 내부 장비</span>
+            <span id="tabInnerCount" class="tab-count">18종</span>
+          </button>
+          <button id="tabOuterBtn" type="button" class="tab-btn" onclick="switchTab('outer')">
+            <span>🚐 외부 장비</span>
+            <span id="tabOuterCount" class="tab-count">9종</span>
+          </button>
+        </div>
+
+        <div class="quick-copy-row">
+          <button type="button" class="btn-quick-text" onclick="copyTextSummary()">📝 텍스트 복사</button>
+          <button id="imageCopyBtn" type="button" class="btn-quick-img" onclick="copyImageSummary()">🖼️ 이미지 복사</button>
+          <button id="quickScopeBadge" type="button" class="scope-mini-badge" onclick="openSettingsDrawer()" title="설정에서 복사 범위 및 도면 옵션 변경">
+            전체·도면 ▾
+          </button>
+        </div>
+      </div>
+
+      <div id="kpiCatStrip" class="kpi-cat-strip"></div>
+    </section>
+
+    <!-- 4. 접기/펼치기 가능한 터치형 버스 배치도 카드 -->
+    <section id="diagramPanel" class="card-panel">
+      <div class="diagram-header">
+        <h2 id="diagramHeading" class="diagram-title">📍 내부 배치도</h2>
+        <div class="diagram-header-right">
+          <button id="showAllZoneBtn" type="button" class="btn-mini-chip dimmed" onclick="selectZone('ALL')">전체 보기</button>
+          <button id="toggleDiagramBtn" type="button" class="btn-mini-chip" onclick="toggleDiagramCollapse()">접기 ▲</button>
+        </div>
+      </div>
+
+      <div id="diagramCollapsible" class="diagram-collapsible">
+        <div class="diagram-body">
+          <div id="svgDiagramWrap" class="svg-wrap"></div>
+        </div>
+      </div>
+
+      <div id="zoneChipsBar" class="chip-row"></div>
+      <div id="zoneDetailBox" class="zone-detail-box"></div>
+    </section>
+
+    <!-- 5. 탑재 장비 목록 -->
+    <section class="list-section">
+      <div class="list-header-bar">
+        <h3 class="list-title">
+          <span>📋</span>
+          <span id="listHeading">내부 탑재 장비</span>
+          <span id="filteredCountPill" class="count-pill">0건</span>
+        </h3>
+        <button type="button" class="btn-open-add" onclick="openAddModal()">+ 장비 추가</button>
+      </div>
+
+      <div class="desktop-table-head">
+        <div style="text-align:center;">구분</div>
+        <div>위치</div>
+        <div>장비명</div>
+        <div style="text-align:center;">수량</div>
+        <div>비고</div>
+        <div style="text-align:center;">삭제</div>
+      </div>
+
+      <div id="equipmentList" class="equip-list"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 우측 상단 ⚙️ 설정 서랍 (Settings Drawer) ==================== -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeSettingsDrawer()"></div>
+  <aside id="settingsDrawer" class="settings-drawer" aria-label="앱 설정">
+    <div class="drawer-head">
+      <h3>⚙️ 설정</h3>
+      <button type="button" class="modal-close" onclick="closeSettingsDrawer()" aria-label="설정 닫기">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 1) 화면 및 보기 설정 -->
+      <div class="drawer-section">
+        <div class="drawer-sec-title">화면 및 보기 설정</div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>보기 간격</strong>
+            <span>항목 사이 여백 조절</span>
+          </div>
+          <div class="seg-control">
+            <button id="densityCompactBtn" type="button" class="seg-btn active" onclick="setDensity('compact')">컴팩트</button>
+            <button id="densityNormalBtn" type="button" class="seg-btn" onclick="setDensity('normal')">여유롭게</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>🌙 야간 모드</strong>
+            <span>야간 차내 눈부심 방지</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="darkModeToggle" onchange="setDarkMode(this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>📍 배치도 기본 펼치기</strong>
+            <span>목록만 넓게 보려면 끄기</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="diagramExpandToggle" checked onchange="setDiagramExpanded(this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 2) 복사 및 보고 설정 -->
+      <div class="drawer-section">
+        <div class="drawer-sec-title">복사 및 보고 설정</div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>복사 범위</strong>
+            <span>텍스트·이미지 공통 적용</span>
+          </div>
+          <div class="seg-control">
+            <button id="scopeCurrentBtn" type="button" class="seg-btn" onclick="setCopyScope('current')">현재 탭</button>
+            <button id="scopeAllBtn" type="button" class="seg-btn active" onclick="setCopyScope('all')">내·외부 전체</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>🚌 이미지에 버스 도면 포함</strong>
+            <span>현황표 PNG에 배치도 삽입</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="includeDiagramCheck" checked onchange="setIncludeDiagram(this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 3) 부대 및 데이터 관리 -->
+      <div class="drawer-section">
+        <div class="drawer-sec-title">부대 및 데이터 관리</div>
+
+        <button type="button" class="drawer-menu-btn" onclick="closeSettingsDrawer(); openUnitModal();">
+          <span>✏️ 소속 부대명 변경</span>
+          <span>▸</span>
+        </button>
+
+        <button type="button" class="drawer-menu-btn" onclick="closeSettingsDrawer(); openShareModal('send');">
+          <span>🔗 제대원 공유 링크 / 불러오기</span>
+          <span>▸</span>
+        </button>
+
+        <button type="button" class="drawer-menu-btn" onclick="lockApp()">
+          <span>🔒 화면 잠금 (로그아웃)</span>
+          <span>▸</span>
+        </button>
+
+        <button type="button" class="drawer-menu-btn danger" onclick="closeSettingsDrawer(); confirmResetAll();">
+          <span>↺ 기본값 초기화</span>
+          <span>▸</span>
+        </button>
+      </div>
+
+      <!-- 4) ❓ 도움말 (사용 가이드) -->
+      <div class="drawer-section">
+        <div class="drawer-sec-title">❓ 도움말 (사용 가이드)</div>
+        <button type="button" class="btn-help-open" onclick="closeSettingsDrawer(); openHelpModal();">
+          <span>📖</span>
+          <span>앱 사용법 보기 (그림 가이드)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5) 맨 하단 [문의] 고정 영역 -->
+    <div class="drawer-inquiry-foot">
+      <div class="inquiry-card">
+        <span class="inquiry-label">💬 문의</span>
+        <p class="inquiry-text">서울경찰청 22기동단 2제대 순경 안창성  메신저 부탁드립니다.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== [도움말] 모달 (목차 선택형 인터랙티브 가이드) ==================== -->
+  <div id="helpModal" class="modal-backdrop">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <div>
+          <h3>📖 앱 사용 방법 (도움말)</h3>
+          <p id="helpModalSub">궁금한 기능을 선택하면 그림과 글로 자세히 안내합니다</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeHelpModal()">✕</button>
+      </div>
+
+      <div id="helpModalBody" class="modal-body">
+        <!-- 1) 목차 화면 (TOC View) -->
+        <div id="helpTocView" class="help-toc-view">
+          <div class="help-toc-intro">
+            👇 아래 목차에서 확인하고 싶은 사용 방법을 터치해 주세요.
+          </div>
+          <div id="helpTocList" class="help-toc-list" style="margin-top:8px;"></div>
+        </div>
+
+        <!-- 2) 상세 가이드 화면 (Detail View) -->
+        <div id="helpDetailView" class="help-detail-view">
+          <div class="help-detail-nav">
+            <button type="button" class="btn-help-back" onclick="showHelpToc()">← 목차로 돌아가기</button>
+            <span id="helpTopicBadge" class="help-topic-badge">1 / 7</span>
+          </div>
+
+          <h4 id="helpDetailTitle" class="help-detail-title"></h4>
+          <div id="helpDetailIllust" class="help-detail-illust" aria-hidden="true"></div>
+          <div id="helpDetailSteps" class="help-steps-list"></div>
+          <div id="helpDetailTip" class="help-tip-box"></div>
+
+          <div class="help-detail-pager">
+            <button id="helpPrevBtn" type="button" class="btn-pager" onclick="navigateHelpTopic(-1)">← 이전 항목</button>
+            <button type="button" class="btn-pager" onclick="showHelpToc()">목차</button>
+            <button id="helpNextBtn" type="button" class="btn-pager" onclick="navigateHelpTopic(1)">다음 항목 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-primary" onclick="closeHelpModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 1: 소속 부대명 변경 ==================== -->
+  <div id="unitModal" class="modal-backdrop">
+    <div class="modal-box narrow">
+      <div class="modal-head">
+        <h3>소속 부대명 변경</h3>
+        <button type="button" class="modal-close" onclick="closeUnitModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="unitNameInput" class="field-label">소속 부대 / 제대명</label>
+          <input id="unitNameInput" type="text" class="form-field" placeholder="예: 22기 2제대" style="font-weight:800;" />
+          <p style="margin:3px 0 0 0;font-size:11.5px;color:var(--text-muted);">대괄호 [ ]는 자동 표시되며, 현재 기기에만 안전하게 저장됩니다.</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" onclick="closeUnitModal()">취소</button>
+        <button type="button" class="btn-primary" onclick="saveUnitName()">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 2: 신규 장비 추가 ==================== -->
+  <div id="addModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="addModalHeading">➕ 신규 장비 추가</h3>
+          <p>현재 선택된 탭에 새 탑재 장비를 등록합니다</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeAddModal()">✕</button>
+      </div>
+      <form id="addEquipForm" onsubmit="submitAddItem(event)">
+        <div class="modal-body">
+          <div class="field-group">
+            <label for="newCat" class="field-label">구분</label>
+            <select id="newCat" class="form-field">
+              <option value="개인물품">개인물품</option>
+              <option value="개인장비">개인장비</option>
+              <option value="일반장비" selected>일반장비</option>
+              <option value="재난장비">재난장비</option>
+              <option value="화학장비">화학장비</option>
+              <option value="구조장비">구조장비</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="newZone" class="field-label">위치(연번)</label>
+            <input id="newZone" type="text" class="form-field" placeholder="예: 2, 14, 2(좌석하단)" required />
+            <div id="addZonePresets" class="preset-zones"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="newName" class="field-label">장비명</label>
+            <input id="newName" type="text" class="form-field" placeholder="장비명을 입력하세요" required />
+          </div>
+
+          <div class="field-group">
+            <label for="newQty" class="field-label">수량</label>
+            <input id="newQty" type="text" class="form-field" value="0개" placeholder="예: 0개, 2벌" />
+          </div>
+
+          <div class="field-group">
+            <label for="newNote" class="field-label">비고</label>
+            <input id="newNote" type="text" class="form-field" placeholder="비고 입력 (점검/유효기간)" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" onclick="closeAddModal()">취소</button>
+          <button type="submit" class="btn-primary">+ 장비 등록</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 3: 공유 링크 & 일괄 동기화 ==================== -->
+  <div id="shareModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3>🔗 제대원 일괄 공유 및 덮어쓰기</h3>
+          <p>외부 서버 없이 링크·코드만으로 최신 장비 현황 동기화</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeShareModal()">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button id="shareTabSend" type="button" class="modal-tab-btn active" onclick="switchShareTab('send')">📤 보내기</button>
+        <button id="shareTabRecv" type="button" class="modal-tab-btn" onclick="switchShareTab('recv')">📥 불러오기</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="shareSendPanel" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="info-box teal">
+            <strong style="display:block;margin-bottom:3px;">현재 저장된 전체 현황이 공유 링크에 담깁니다</strong>
+            소속(<strong id="shareSummaryUnit">[0기 00제대]</strong>), 내부 <strong id="shareSummaryInner">0종</strong>, 외부 <strong id="shareSummaryOuter">0종</strong>의 수량과 비고가 모두 포함됩니다.
+          </div>
+
+          <div id="localEnvNote" class="info-box amber" style="display:none;">
+            <strong>안내:</strong> 현재 로컬/미리보기 환경입니다. 테스트하려면 <strong>[동기화 코드만 복사]</strong> 후 <strong>[불러오기]</strong> 탭에 붙여넣어 보세요.
+          </div>
+
+          <div class="field-group">
+            <label for="shareUrlOutput" class="field-label">생성된 공유 링크</label>
+            <textarea id="shareUrlOutput" rows="3" readonly class="mono-textarea" onclick="this.select()"></textarea>
+          </div>
+
+          <div class="share-btn-grid">
+            <button type="button" class="btn-yellow" onclick="copyShareLinkMessage()">🔗 카톡 공유 링크</button>
+            <button type="button" class="btn-teal" onclick="copySyncCodeOnly()">🔑 동기화 코드 복사</button>
+          </div>
+        </div>
+
+        <div id="shareRecvPanel" style="display:none;flex-direction:column;gap:10px;">
+          <div class="info-box blue">
+            담당자가 보낸 <strong>공유 링크(#sync=...)</strong> 또는 <strong>동기화 코드(PB1:...)</strong>를 아래에 붙여넣고 확인을 누르세요.
+          </div>
+
+          <div class="field-group">
+            <label for="manualSyncInput" class="field-label">공유 링크 또는 동기화 코드</label>
+            <textarea id="manualSyncInput" rows="4" class="mono-textarea" placeholder="https://...#sync=... 또는 PB1:... 코드를 붙여넣으세요"></textarea>
+          </div>
+
+          <button type="button" class="btn-primary" style="width:100%;" onclick="parseManualSyncInput()">📥 데이터 확인 및 덮어쓰기</button>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" onclick="closeShareModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 4: 수신 데이터 덮어쓰기 확인 ==================== -->
+  <div id="incomingSyncModal" class="modal-backdrop">
+    <div class="modal-box narrow">
+      <div class="modal-head teal">
+        <div>
+          <h3>📲 최신 장비 현황 수신</h3>
+          <p>공유받은 내역을 확인한 뒤 적용해 주세요</p>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="sync-summary-box">
+          <div class="sync-meta-row">
+            <span style="color:var(--text-muted);font-weight:700;font-size:12px;">공유된 소속명</span>
+            <span id="incomingUnit" class="zone-badge">[0기 00제대]</span>
+          </div>
+          <div class="sync-meta-row">
+            <span style="color:var(--text-muted);font-weight:700;font-size:12px;">공유 일시</span>
+            <strong id="incomingTime" style="font-size:12px;">-</strong>
+          </div>
+          <div class="sync-counts-grid">
+            <div class="sync-count-card">
+              <div style="font-size:11px;color:var(--text-muted);font-weight:700;">내부 장비</div>
+              <div id="incomingInner" style="font-size:13.5px;font-weight:800;color:var(--blue);margin-top:2px;">0종</div>
+            </div>
+            <div class="sync-count-card">
+              <div style="font-size:11px;color:var(--text-muted);font-weight:700;">외부 장비</div>
+              <div id="incomingOuter" style="font-size:13.5px;font-weight:800;color:var(--blue);margin-top:2px;">0종</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box amber">
+          덮어쓰기를 누르면 현재 기기에 저장된 장비 현황이 위 최신 데이터로 교체됩니다.
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" onclick="cancelIncomingSync()">취소</button>
+        <button type="button" class="btn-teal" onclick="applyIncomingSync()">✅ 최신 현황 덮어쓰기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 5: 현황표 이미지 미리보기 ==================== -->
+  <div id="imagePreviewModal" class="modal-backdrop">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3>🖼️ 탑재 장비 현황표 이미지</h3>
+        <button type="button" class="modal-close" onclick="closeImagePreviewModal()">✕</button>
+      </div>
+      <div id="imageStatusBanner" class="status-banner ok"></div>
+      <div class="preview-opt-bar">
+        <label class="modal-diagram-toggle">
+          <input type="checkbox" id="modalIncludeDiagramCheck" checked onchange="setIncludeDiagram(this.checked, true)" />
+          <span>🚌 버스 내·외부 도면 포함</span>
+        </label>
+        <span style="font-size:11px;color:var(--text-muted);">변경 시 이미지가 즉시 갱신됩니다</span>
+      </div>
+      <div class="preview-img-wrap">
+        <img id="generatedImg" src="" alt="경찰버스 탑재 장비 현황표 이미지" />
+        <p style="margin:8px 0 0 0;font-size:11.5px;color:var(--text-muted);">
+          모바일에서는 <strong>[📤 카톡/바로 공유]</strong>를 누르거나 이미지를 길게 눌러 저장·공유할 수 있습니다.
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-yellow" onclick="shareGeneratedImage()">📤 카톡/바로 공유</button>
+        <button type="button" class="btn-emerald" onclick="retryCopyImage()">📋 이미지 복사</button>
+        <button type="button" class="btn-primary" onclick="downloadGeneratedImage()">💾 이미지 저장 (PNG)</button>
+        <button type="button" class="btn-secondary" onclick="closeImagePreviewModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 6: 커스텀 확인 대화상자 ==================== -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-box narrow">
+      <div class="modal-head">
+        <h3 id="confirmTitle">확인</h3>
+        <button type="button" class="modal-close" onclick="closeConfirmModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;font-size:13.5px;color:var(--text-sub);line-height:1.5;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" onclick="closeConfirmModal()">취소</button>
+        <button id="confirmOkBtn" type="button" class="btn-danger">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 하단 토스트 알림 ==================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">저장되었습니다</span>
+  </div>
+
+  <!-- ==================== 애플리케이션 스크립트 ==================== -->
+  <script>
+    /**
+     * [0기 00제대] 경찰버스 탑재 장비 안내 2.0
+     * - 100% 독립형 오프라인 웹 앱 (외부 CDN·서버 통신 없음)
+     * - 기존 데이터 저장소 키('police_bus_equip_v3_num') 100% 호환
+     * - UI 설정 저장소 키: 'police_bus_equip_v2_ui'
+     */
+
+    const STORAGE_KEY = 'police_bus_equip_v3_num';
+    const UI_PREFS_KEY = 'police_bus_equip_v2_ui';
+    const AUTH_KEY = 'police_bus_auth_v2';
+    const AUTH_SIG = [66, 69, 59, 124, 121, 122];
+    const SYNC_PREFIX = 'PB1:';
+    const NOTE_PLACEHOLDER = '비고 입력 (점검/유효기간)';
+
+    const DEFAULT_STATE = {
+      unitName: '0기 00제대',
+      inner: [
+        { id: 1, cat: '개인물품', zone: '1, 3, 5, 6, 7~9, 11~13', name: '개인 물품 보관', qty: '0개', note: '' },
+        { id: 2, cat: '일반장비', zone: '2', name: '심장 자동 제세동기(A.E.D.)', qty: '0개', note: '' },
+        { id: 3, cat: '일반장비', zone: '2', name: '구급상자', qty: '0개', note: '' },
+        { id: 4, cat: '일반장비', zone: '2', name: '접이식 라바콘', qty: '0개', note: '' },
+        { id: 5, cat: '일반장비', zone: '4', name: '삼단봉', qty: '0개', note: '' },
+        { id: 6, cat: '일반장비', zone: '4', name: '절단기', qty: '0개', note: '' },
+        { id: 7, cat: '일반장비', zone: '4', name: '소화기 (휴대용)', qty: '0개', note: '' },
+        { id: 8, cat: '일반장비', zone: '14', name: '소화기 (중형)', qty: '0개', note: '' },
+        { id: 9, cat: '일반장비', zone: '14', name: '소화기 (휴대용)', qty: '0개', note: '' },
+        { id: 10, cat: '일반장비', zone: '14', name: '소화포', qty: '0개', note: '' },
+        { id: 11, cat: '일반장비', zone: '14', name: '소화기 (하론)', qty: '0개', note: '' },
+        { id: 12, cat: '일반장비', zone: '16', name: '사다리', qty: '0개', note: '' },
+        { id: 13, cat: '재난장비', zone: '2', name: '구명로프', qty: '0개', note: '' },
+        { id: 14, cat: '재난장비', zone: '2', name: '화재대피마스크', qty: '0개', note: '' },
+        { id: 15, cat: '재난장비', zone: '2', name: '안전헬멧', qty: '0개', note: '' },
+        { id: 16, cat: '재난장비', zone: '16', name: '구명환', qty: '0개', note: '' },
+        { id: 17, cat: '화학장비', zone: '2(좌석하단)', name: '캡사이신 분사기 (200cc)', qty: '0개', note: '' },
+        { id: 18, cat: '화학장비', zone: '2(좌석하단)', name: '캡사이신 분사기 (80cc)', qty: '0개', note: '' }
+      ],
+      outer: [
+        { id: 101, cat: '개인장비', zone: '1', name: '방패', qty: '0개', note: '' },
+        { id: 102, cat: '개인장비', zone: '3', name: '보호복, 방석모', qty: '0개', note: '' },
+        { id: 103, cat: '일반장비', zone: '3', name: '경찰봉', qty: '0개', note: '' },
+        { id: 104, cat: '일반장비', zone: '3', name: '절연장갑', qty: '0개', note: '' },
+        { id: 105, cat: '일반장비', zone: '2', name: '라바콘', qty: '0개', note: '' },
+        { id: 106, cat: '일반장비', zone: '2', name: '고임목', qty: '0개', note: '' },
+        { id: 107, cat: '구조장비', zone: '2', name: '구명조끼', qty: '0개', note: '' },
+        { id: 108, cat: '구조장비', zone: '2', name: '하네스', qty: '0개', note: '' },
+        { id: 109, cat: '구조장비', zone: '2', name: '로프', qty: '0개', note: '' }
+      ]
+    };
+
+    const INNER_ZONE_INFO = {
+      '1': '상단 보관함 1',
+      '2': '상단 보관함 2 (주요 장비)',
+      '2(좌석하단)': '2번 좌석 하단 (화학장비)',
+      '3': '상단 보관함 3',
+      '4': '상단 보관함 4 (주요 장비)',
+      '5': '상단 보관함 5',
+      '6': '상단 보관함 6',
+      '7': '하단 보관함 7',
+      '8': '하단 보관함 8',
+      '9': '하단 보관함 9',
+      '10': '하단 보관함 10',
+      '11': '하단 보관함 11',
+      '12': '하단 보관함 12',
+      '13': '하단 보관함 13',
+      '14': '중문 좌측 구역 14',
+      '15': '중문 통로 구역 15',
+      '16': '후방 중앙 구역 16'
+    };
+
+    const OUTER_ZONE_INFO = {
+      '1': '조수석 측면(우측) 하부 적재함 1',
+      '2': '운전석 측면(좌측) 하부 적재함 2',
+      '3': '운전석 측면(좌측) 하부 적재함 3'
+    };
+
+    const INNER_PRESETS = ['1', '2', '2(좌석하단)', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16'];
+    const OUTER_PRESETS = ['1', '2', '3'];
+
+    // 전역 상태
+    let appState = loadState();
+    let uiPrefs = loadUiPrefs();
+    let isUnlocked = false;
+    let currentTab = 'inner';
+    let copyScope = uiPrefs.copyScope || 'all';
+    let includeDiagram = uiPrefs.includeDiagram !== false;
+    let diagramExpanded = uiPrefs.diagramExpanded !== false;
+    let selectedZone = 'ALL';
+    let selectedCategory = 'ALL';
+    let searchQuery = '';
+    let toastTimer = null;
+    let confirmCallback = null;
+
+    let lastGeneratedBlob = null;
+    let lastGeneratedDataUrl = '';
+    let currentSharePayload = { url: '', code: '', timestamp: '' };
+    let pendingIncomingSync = null;
+
+    // ==================== 로컬 저장소 안전 입출력 ====================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.inner) && Array.isArray(parsed.outer)) {
+            return {
+              unitName: String(parsed.unitName || '0기 00제대'),
+              inner: parsed.inner,
+              outer: parsed.outer
+            };
+          }
+        }
+      } catch (err) {
+        console.error('로컬 데이터 불러오기 실패:', err);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState(notify = false, msg = '자동 저장되었습니다') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (notify) showToast(msg);
+      } catch (err) {
+        console.error('로컬 데이터 저장 실패:', err);
+      }
+    }
+
+    function loadUiPrefs() {
+      try {
+        const raw = localStorage.getItem(UI_PREFS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (err) {}
+      return { density: 'compact', darkMode: false, diagramExpanded: true, copyScope: 'all', includeDiagram: true };
+    }
+
+    function saveUiPrefs() {
+      try {
+        localStorage.setItem(UI_PREFS_KEY, JSON.stringify(uiPrefs));
+      } catch (err) {}
+    }
+
+    // ==================== 접속 전 비밀번호 잠금 로직 ====================
+    function verifyPasscode(raw) {
+      const s = String(raw == null ? '' : raw).trim();
+      if (s.length !== AUTH_SIG.length) return false;
+      for (let i = 0; i < s.length; i++) {
+        if (((s.charCodeAt(i) ^ 0x5A) + 17) !== AUTH_SIG[i]) return false;
+      }
+      return true;
+    }
+
+    function toggleLockPassword() {
+      const input = document.getElementById('lockPasswordInput');
+      const btn = document.getElementById('lockEyeBtn');
+      const isPwd = input.type === 'password';
+      input.type = isPwd ? 'text' : 'password';
+      btn.textContent = isPwd ? '🙈' : '👁️';
+      input.focus();
+    }
+
+    function handleUnlockSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('lockPasswordInput');
+      const errEl = document.getElementById('lockErrorMsg');
+      const card = document.getElementById('lockCard');
+      const remember = document.getElementById('lockRememberCheck').checked;
+
+      if (verifyPasscode(input.value)) {
+        errEl.classList.remove('show');
+        input.value = '';
+        unlockApp(remember);
+      } else {
+        errEl.classList.add('show');
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+        input.select();
+      }
+    }
+
+    function unlockApp(persist = false) {
+      isUnlocked = true;
+      if (persist) {
+        try { localStorage.setItem(AUTH_KEY, '1'); } catch (e) {}
+      }
+      document.body.classList.remove('locked');
+      document.getElementById('lockScreen').classList.add('hidden');
+      checkUrlSyncOnLoad();
+    }
+
+    function lockApp() {
+      isUnlocked = false;
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+      closeSettingsDrawer();
+      const input = document.getElementById('lockPasswordInput');
+      input.value = '';
+      input.type = 'password';
+      document.getElementById('lockEyeBtn').textContent = '👁️';
+      document.getElementById('lockErrorMsg').classList.remove('show');
+      document.body.classList.add('locked');
+      document.getElementById('lockScreen').classList.remove('hidden');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function initAuth() {
+      let savedAuth = false;
+      try { savedAuth = localStorage.getItem(AUTH_KEY) === '1'; } catch (e) {}
+      if (savedAuth) {
+        unlockApp(false);
+      } else {
+        isUnlocked = false;
+        document.body.classList.add('locked');
+        document.getElementById('lockScreen').classList.remove('hidden');
+        setTimeout(() => {
+          const input = document.getElementById('lockPasswordInput');
+          if (input) input.focus();
+        }, 60);
+      }
+    }
+
+    // ==================== 설정 서랍 (Drawer) & 도움말 모달 ====================
+    function applyUiPrefs() {
+      document.body.classList.toggle('density-normal', uiPrefs.density === 'normal');
+      document.body.classList.toggle('dark-mode', Boolean(uiPrefs.darkMode));
+
+      document.getElementById('densityCompactBtn').classList.toggle('active', uiPrefs.density !== 'normal');
+      document.getElementById('densityNormalBtn').classList.toggle('active', uiPrefs.density === 'normal');
+      document.getElementById('darkModeToggle').checked = Boolean(uiPrefs.darkMode);
+      document.getElementById('diagramExpandToggle').checked = diagramExpanded;
+      document.getElementById('includeDiagramCheck').checked = includeDiagram;
+
+      updateDiagramCollapseUI();
+      renderScopeButtons();
+    }
+
+    function openSettingsDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('settingsDrawer').classList.add('open');
+    }
+
+    function closeSettingsDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('settingsDrawer').classList.remove('open');
+    }
+
+    // ==================== [도움말] 목차형 인터랙티브 가이드 데이터 & 제어 ====================
+    const HELP_TOPICS = [
+      {
+        icon: '🖼️',
+        title: '이미지 저장 및 카톡 공유 방법',
+        sub: '도면 포함 현황표 사진 생성·저장·바로 공유',
+        svg: `
+          <svg viewBox="0 0 320 112" width="100%" style="max-width:340px;">
+            <rect x="6" y="10" width="96" height="32" rx="8" fill="#10b981"/>
+            <text x="54" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">🖼️ 이미지 복사</text>
+            <path d="M108 26 H128" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>
+            <polygon points="128,22 135,26 128,30" fill="#64748b"/>
+            <rect x="140" y="6" width="174" height="100" rx="9" fill="#ffffff" stroke="#0b1d3a" stroke-width="1.8"/>
+            <rect x="148" y="13" width="158" height="16" rx="4" fill="#0b1d3a"/>
+            <text x="227" y="24" text-anchor="middle" font-size="8.5" font-weight="800" fill="#facc15">🚌 도면 포함 현황표 PNG</text>
+            <rect x="150" y="34" width="154" height="26" rx="5" fill="#eff6ff" stroke="#1d4ed8"/>
+            <rect x="158" y="40" width="18" height="12" rx="3" fill="#1d4ed8"/>
+            <rect x="180" y="40" width="18" height="12" rx="3" fill="#facc15"/>
+            <rect x="202" y="40" width="18" height="12" rx="3" fill="#1d4ed8"/>
+            <rect x="226" y="40" width="70" height="12" rx="3" fill="#e2e8f0"/>
+            <rect x="150" y="66" width="74" height="16" rx="4" fill="#facc15"/>
+            <text x="187" y="77" text-anchor="middle" font-size="8" font-weight="800" fill="#0b1d3a">📤 카톡 바로 공유</text>
+            <rect x="228" y="66" width="76" height="16" rx="4" fill="#1d4ed8"/>
+            <text x="266" y="77" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">💾 이미지 저장</text>
+            <text x="227" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#64748b">오프라인 기기 자체 PNG 생성</text>
+          </svg>
+        `,
+        steps: [
+          '화면 상단의 <span class="ui-chip green">🖼️ 이미지 복사</span> 버튼을 누르면 오프라인에서 즉시 고해상도 현황표 사진이 만들어집니다.',
+          '미리보기 창 상단의 <span class="ui-chip">☑️ 🚌 버스 내·외부 도면 포함</span>을 켜거나 끄면 도면 포함 여부를 실시간으로 바꿀 수 있습니다.',
+          '모바일에서는 하단의 <span class="ui-chip yellow">📤 카톡/바로 공유</span>로 대화방에 즉시 전송하거나, <span class="ui-chip">💾 이미지 저장 (PNG)</span>으로 사진첩에 저장하세요.'
+        ],
+        tip: '💡 <strong>현장 팁:</strong> 일부 모바일 브라우저에서 바로 공유가 안 열릴 때는 미리보기 화면의 현황표 사진을 <strong>손가락으로 길게 눌러</strong> 사진첩에 저장·공유할 수 있습니다.'
+      },
+      {
+        icon: '➕',
+        title: '장비 수량 수정 및 추가 방법',
+        sub: '수량 조절, 이름·비고 즉시 수정, 신규 등록·삭제',
+        svg: `
+          <svg viewBox="0 0 320 112" width="100%" style="max-width:340px;">
+            <rect x="8" y="8" width="212" height="96" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+            <rect x="16" y="16" width="32" height="16" rx="4" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="32" y="27" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">일반</text>
+            <rect x="52" y="16" width="34" height="16" rx="4" fill="#eff6ff" stroke="#1d4ed8"/>
+            <text x="69" y="27" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">📍2</text>
+            <text x="92" y="28" font-size="11" font-weight="800" fill="#0f172a">구급상자</text>
+            <rect x="194" y="16" width="18" height="18" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+            <text x="203" y="28.5" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">✕</text>
+            <rect x="16" y="42" width="24" height="22" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+            <text x="28" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">−</text>
+            <rect x="44" y="42" width="42" height="22" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="65" y="56.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">1개</text>
+            <rect x="90" y="42" width="24" height="22" rx="5" fill="#1d4ed8"/>
+            <text x="102" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">+</text>
+            <rect x="120" y="42" width="92" height="22" rx="5" fill="#fefce8" stroke="#fde68a"/>
+            <text x="126" y="56" font-size="8.5" font-weight="700" fill="#92400e">비고 입력...</text>
+            <text x="16" y="88" font-size="8.5" font-weight="700" fill="#10b981">✅ 수정 즉시 내 폰에 자동 저장</text>
+            <rect x="230" y="34" width="84" height="34" rx="8" fill="#1d4ed8"/>
+            <text x="272" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">+ 장비 추가</text>
+          </svg>
+        `,
+        steps: [
+          '목록에서 <span class="ui-chip">−</span> / <span class="ui-chip">+</span> 버튼을 누르거나 숫자 칸을 직접 터치해 수량을 1초 만에 수정할 수 있습니다.',
+          '위치 번호, 장비명, 노란색 비고란(점검일·유효기간)을 터치해 고치면 별도 저장 버튼 없이 <strong>자동 저장</strong>됩니다.',
+          '새 물품이 들어오면 목록 우측 상단의 <span class="ui-chip">+ 장비 추가</span>를 눌러 등록하고, 필요 없는 항목은 우측 <span class="ui-chip">✕</span> 버튼으로 삭제하세요.'
+        ],
+        tip: '💡 <strong>현장 팁:</strong> 수량 칸에 숫자만 입력해도 자동으로 ‘개’가 붙으며, ‘2벌’, ‘3세트’처럼 단위를 직접 입력해 유지할 수도 있습니다.'
+      },
+      {
+        icon: '🏷️',
+        title: '소속(제대) 변경 방법',
+        sub: '[0기 00제대]를 우리 부대 이름으로 변경',
+        svg: `
+          <svg viewBox="0 0 320 112" width="100%" style="max-width:340px;">
+            <rect x="8" y="10" width="304" height="36" rx="8" fill="#0b1d3a"/>
+            <rect x="18" y="17" width="104" height="22" rx="11" fill="#facc15"/>
+            <text x="70" y="31.5" text-anchor="middle" font-size="10" font-weight="800" fill="#0b1d3a">[0기 00제대] ✏️</text>
+            <text x="132" y="32" font-size="11" font-weight="800" fill="#ffffff">경찰버스 탑재 장비</text>
+            <path d="M70 48 V64" stroke="#eab308" stroke-width="2.2"/>
+            <polygon points="65,62 70,70 75,62" fill="#eab308"/>
+            <rect x="18" y="72" width="284" height="32" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="30" y="92" font-size="11" font-weight="800" fill="#0f172a">22기 2제대</text>
+            <rect x="242" y="78" width="52" height="20" rx="6" fill="#1d4ed8"/>
+            <text x="268" y="91.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">저장</text>
+          </svg>
+        `,
+        steps: [
+          '화면 맨 왼쪽 상단의 노란색 <span class="ui-chip yellow">[0기 00제대] ✏️</span> 배지를 터치합니다. (우측 <span class="ui-chip">⚙️ 설정</span> 안에서도 변경 가능)',
+          '팝업창에 우리 부대명(예: <strong>22기 2제대</strong>)을 입력하고 <span class="ui-chip">저장</span>을 누릅니다.',
+          '변경된 소속명은 상단 헤더는 물론 텍스트 복사, 현황표 이미지, 공유 링크 제목에 모두 자동 반영됩니다.'
+        ],
+        tip: '💡 <strong>현장 팁:</strong> 대괄호 [ ]는 앱이 자동으로 붙여주므로 부대명만 편하게 입력하시면 됩니다. 초기 배포본은 보안상 [0기 00제대]로 비워져 있습니다.'
+      },
+      {
+        icon: '🔍',
+        title: '통합 검색 및 버스 도면 조회',
+        sub: '내·외부 1초 검색 및 도면 위치 확인',
+        svg: `
+          <svg viewBox="0 0 320 112" width="100%" style="max-width:340px;">
+            <rect x="8" y="6" width="304" height="26" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="20" y="23" font-size="10.5" font-weight="700" fill="#1e3a8a">🔍 소화기, AED, 방패 검색...</text>
+            <rect x="8" y="40" width="304" height="64" rx="10" fill="#ffffff" stroke="#0b1d3a" stroke-width="2"/>
+            <rect x="22" y="48" width="36" height="20" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+            <text x="40" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">1</text>
+            <rect x="66" y="48" width="36" height="20" rx="5" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <text x="84" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#0b1d3a">2</text>
+            <rect x="110" y="48" width="36" height="20" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+            <text x="128" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">3</text>
+            <rect x="154" y="48" width="36" height="20" rx="5" fill="#1d4ed8"/>
+            <text x="172" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">4</text>
+            <rect x="202" y="48" width="44" height="20" rx="5" fill="#0b1d3a"/>
+            <text x="224" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#facc15">중 문</text>
+            <circle cx="278" cy="72" r="14" fill="#1d4ed8"/>
+            <text x="278" y="76" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">16</text>
+            <text x="24" y="92" font-size="9" font-weight="700" fill="#475569">📍 번호 터치 → 해당 구역 장비만 즉시 필터링</text>
+          </svg>
+        `,
+        steps: [
+          '맨 위 통합 검색창에 장비명·위치·비고(예: <strong>소화기</strong>, <strong>14</strong>)를 입력하면 내부·외부 전체에서 즉시 결과를 보여줍니다.',
+          '검색 결과의 <span class="ui-chip">위치 ▸</span> 버튼을 누르면 해당 탭(내부/외부)으로 자동 전환되며 버스 도면 속 정확한 칸이 노란색으로 강조됩니다.',
+          '도면의 번호나 하단 위치 칩을 직접 눌러도 그 구역에 실린 장비만 모아볼 수 있습니다.'
+        ],
+        tip: '💡 <strong>현장 팁:</strong> 목록만 넓게 보고 싶을 때는 도면 우측 상단의 <strong>[접기 ▲]</strong> 버튼으로 도면을 접어둘 수 있습니다.'
+      },
+      {
+        icon: '🔗',
+        title: '제대원 1초 동기화 (공유 링크)',
+        sub: '담당자 수정본을 단톡방 링크로 일괄 덮어쓰기',
+        svg: `
+          <svg viewBox="0 0 320 112" width="100%" style="max-width:340px;">
+            <rect x="14" y="14" width="76" height="84" rx="10" fill="#0b1d3a"/>
+            <rect x="21" y="24" width="62" height="58" rx="5" fill="#eff6ff"/>
+            <text x="52" y="46" text-anchor="middle" font-size="9" font-weight="800" fill="#0b1d3a">장비 담당자</text>
+            <rect x="29" y="54" width="46" height="18" rx="5" fill="#0d9488"/>
+            <text x="52" y="66" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">🔗 공유</text>
+            <path d="M98 56 H216" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <polygon points="214,50 224,56 214,62" fill="#0d9488"/>
+            <rect x="122" y="34" width="74" height="18" rx="9" fill="#facc15"/>
+            <text x="159" y="46" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0b1d3a">카톡 링크 전송</text>
+            <rect x="230" y="14" width="76" height="84" rx="10" fill="#0b1d3a"/>
+            <rect x="237" y="24" width="62" height="58" rx="5" fill="#ecfdf5"/>
+            <text x="268" y="46" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">제대원 폰</text>
+            <rect x="245" y="54" width="46" height="18" rx="5" fill="#10b981"/>
+            <text x="268" y="66" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">✅ 덮어쓰기</text>
+          </svg>
+        `,
+        steps: [
+          '<strong>[보내는 사람]</strong> 장비 수정 후 우측 상단 <span class="ui-chip teal">🔗 공유</span>를 눌러 <span class="ui-chip yellow">🔗 카톡 공유 링크</span>를 복사해 제대 단톡방에 올립니다.',
+          '<strong>[받는 사람]</strong> 단톡방의 링크를 눌러 접속하면 최신 현황 확인 창이 자동으로 뜹니다.',
+          '내용을 확인하고 <span class="ui-chip teal">✅ 최신 현황 덮어쓰기</span>를 누르면 내 폰의 장비 현황이 1초 만에 똑같이 맞춰집니다.'
+        ],
+        tip: '💡 <strong>보안 안내:</strong> 외부 서버에 데이터를 올리지 않고 링크 코드 안에만 담아 전달하므로 해킹·외부 유출 위험이 없습니다.'
+      },
+      {
+        icon: '📝',
+        title: '텍스트 복사 및 카톡 보고',
+        sub: '현재 탭·전체 현황을 보고용 글자로 원터치 복사',
+        svg: `
+          <svg viewBox="0 0 320 112" width="100%" style="max-width:340px;">
+            <rect x="10" y="16" width="102" height="32" rx="8" fill="#facc15"/>
+            <text x="61" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#0b1d3a">📝 텍스트 복사</text>
+            <rect x="10" y="58" width="102" height="24" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="61" y="73.5" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">범위: 전체·현재 탭</text>
+            <path d="M118 32 H138" stroke="#64748b" stroke-width="2"/>
+            <polygon points="136,28 143,32 136,36" fill="#64748b"/>
+            <rect x="148" y="10" width="164" height="92" rx="9" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+            <text x="158" y="28" font-size="9" font-weight="800" fill="#0b1d3a">[22기 2제대] 탑재 장비 현황</text>
+            <text x="158" y="45" font-size="8.5" font-weight="700" fill="#92400e">■ 내부 장비 (18종 / 45개)</text>
+            <text x="158" y="61" font-size="8" fill="#78350f">[일반 | 위치 2] 구급상자 - 1개</text>
+            <text x="158" y="75" font-size="8" fill="#78350f">[일반 | 위치 14] 소화기 - 13개</text>
+            <text x="158" y="91" font-size="8" font-weight="700" fill="#1d4ed8">→ 카톡 입력창에 바로 붙여넣기</text>
+          </svg>
+        `,
+        steps: [
+          '화면 상단의 <span class="ui-chip yellow">📝 텍스트 복사</span> 버튼을 누르면 소속명·기준일시·구역별 수량과 비고가 깔끔한 보고 양식으로 복사됩니다.',
+          '카카오톡이나 문자 입력창을 길게 눌러 <strong>붙여넣기</strong>만 하면 즉시 보고할 수 있습니다.',
+          '내부/외부 중 한쪽만 복사하고 싶다면 우측의 <span class="ui-chip">전체·도면 ▾</span> 배지(또는 <span class="ui-chip">⚙️ 설정</span>)에서 복사 범위를 <strong>현재 탭</strong>으로 변경하세요.'
+        ],
+        tip: '💡 <strong>현장 팁:</strong> 수량이 바뀐 뒤 바로 텍스트 복사를 누르면 방금 수정한 최신 숫자와 비고란이 그대로 반영됩니다.'
+      },
+      {
+        icon: '⚙️',
+        title: '화면 설정 · 잠금 · 홈 화면 추가',
+        sub: '컴팩트 보기, 야간 모드, 비밀번호 잠금, 바탕화면 아이콘',
+        svg: `
+          <svg viewBox="0 0 320 112" width="100%" style="max-width:340px;">
+            <rect x="10" y="12" width="92" height="88" rx="9" fill="#0b1d3a"/>
+            <path d="M58 28 A14 14 0 1 0 70 48 A11 11 0 1 1 58 28 Z" fill="#facc15"/>
+            <text x="56" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">🌙 야간 모드</text>
+            <text x="56" y="86" text-anchor="middle" font-size="8" fill="#cbd5e1">눈부심 방지</text>
+
+            <rect x="114" y="12" width="92" height="88" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <rect x="148" y="34" width="24" height="18" rx="4" fill="#1d4ed8"/>
+            <path d="M153 34 V28 A7 7 0 0 1 167 28 V34" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+            <text x="160" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0b1d3a">🔒 화면 잠금</text>
+            <text x="160" y="86" text-anchor="middle" font-size="8" fill="#475569">보안 로그아웃</text>
+
+            <rect x="218" y="12" width="92" height="88" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="248" y="26" width="32" height="32" rx="8" fill="#0b1d3a"/>
+            <text x="264" y="47" text-anchor="middle" font-size="16">🚌</text>
+            <text x="264" y="74" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">홈 화면 추가</text>
+            <text x="264" y="88" text-anchor="middle" font-size="8" fill="#64748b">앱처럼 실행</text>
+          </svg>
+        `,
+        steps: [
+          '우측 상단 <span class="ui-chip">⚙️ 설정</span>에서 <strong>보기 간격(컴팩트/여유롭게)</strong>과 야간 차내 눈부심을 줄이는 <strong>🌙 야간 모드</strong>를 자유롭게 켤 수 있습니다.',
+          '보안을 위해 앱을 다시 잠그고 싶을 때는 설정 메뉴의 <span class="ui-chip">🔒 화면 잠금 (로그아웃)</span>을 누르세요.',
+          '스마트폰 브라우저 메뉴(⋮ 또는 공유 버튼)에서 <strong>‘홈 화면에 추가’</strong>를 해두면 일반 앱 아이콘처럼 바로 열리고 데이터가 안전하게 유지됩니다.'
+        ],
+        tip: '💡 <strong>데이터 유지 주의:</strong> 항상 같은 브라우저(홈 화면 아이콘)로 열어 사용하세요. 시크릿 모드나 브라우저 캐시 삭제 시 저장된 수량이 초기화될 수 있습니다.'
+      }
+    ];
+
+    let currentHelpIndex = 0;
+
+    function renderHelpToc() {
+      const listEl = document.getElementById('helpTocList');
+      listEl.innerHTML = HELP_TOPICS.map((topic, idx) => `
+        <button type="button" class="help-toc-card" onclick="showHelpTopic(${idx})">
+          <div class="help-toc-icon">${topic.icon}</div>
+          <div class="help-toc-info">
+            <span class="help-toc-title">${topic.title}</span>
+            <span class="help-toc-sub">${topic.sub}</span>
+          </div>
+          <span class="help-toc-arrow">▸</span>
+        </button>
+      `).join('');
+    }
+
+    function showHelpToc() {
+      document.getElementById('helpTocView').classList.remove('hidden');
+      document.getElementById('helpDetailView').classList.remove('active');
+      document.getElementById('helpModalSub').textContent = '궁금한 기능을 선택하면 그림과 글로 자세히 안내합니다';
+      document.getElementById('helpModalBody').scrollTop = 0;
+    }
+
+    function showHelpTopic(index) {
+      if (index < 0 || index >= HELP_TOPICS.length) return;
+      currentHelpIndex = index;
+      const topic = HELP_TOPICS[index];
+
+      document.getElementById('helpTopicBadge').textContent = `${index + 1} / ${HELP_TOPICS.length}`;
+      document.getElementById('helpDetailTitle').textContent = `${topic.icon} ${topic.title}`;
+      document.getElementById('helpDetailIllust').innerHTML = topic.svg;
+      document.getElementById('helpDetailSteps').innerHTML = topic.steps.map((stepHtml, i) => `
+        <div class="help-step-row">
+          <span class="help-step-num">${i + 1}</span>
+          <div class="help-step-content">${stepHtml}</div>
+        </div>
+      `).join('');
+      document.getElementById('helpDetailTip').innerHTML = topic.tip;
+
+      document.getElementById('helpPrevBtn').disabled = index === 0;
+      document.getElementById('helpNextBtn').disabled = index === HELP_TOPICS.length - 1;
+
+      document.getElementById('helpTocView').classList.add('hidden');
+      document.getElementById('helpDetailView').classList.add('active');
+      document.getElementById('helpModalSub').textContent = topic.sub;
+      document.getElementById('helpModalBody').scrollTop = 0;
+    }
+
+    function navigateHelpTopic(delta) {
+      showHelpTopic(currentHelpIndex + delta);
+    }
+
+    function openHelpModal() {
+      renderHelpToc();
+      showHelpToc();
+      document.getElementById('helpModal').classList.add('open');
+    }
+
+    function closeHelpModal() {
+      document.getElementById('helpModal').classList.remove('open');
+    }
+
+    function setDensity(mode) {
+      uiPrefs.density = mode;
+      saveUiPrefs();
+      applyUiPrefs();
+      showToast(mode === 'compact' ? '보기 간격: 컴팩트 모드' : '보기 간격: 여유롭게 모드');
+    }
+
+    function setDarkMode(enabled) {
+      uiPrefs.darkMode = Boolean(enabled);
+      saveUiPrefs();
+      applyUiPrefs();
+      showToast(enabled ? '🌙 야간 다크 모드가 켜졌습니다' : '☀️ 주간 라이트 모드로 전환되었습니다');
+    }
+
+    function setDiagramExpanded(expanded) {
+      diagramExpanded = Boolean(expanded);
+      uiPrefs.diagramExpanded = diagramExpanded;
+      saveUiPrefs();
+      updateDiagramCollapseUI();
+    }
+
+    function toggleDiagramCollapse() {
+      setDiagramExpanded(!diagramExpanded);
+      document.getElementById('diagramExpandToggle').checked = diagramExpanded;
+    }
+
+    function updateDiagramCollapseUI() {
+      document.getElementById('diagramCollapsible').classList.toggle('collapsed', !diagramExpanded);
+      document.getElementById('toggleDiagramBtn').textContent = diagramExpanded ? '접기 ▲' : '펼치기 ▼';
+    }
+
+    // ==================== 공통 유틸리티 ====================
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function highlightMatch(text, query) {
+      const raw = String(text == null ? '' : text);
+      if (!query) return escapeHtml(raw);
+      const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(`(${escapedQ})`, 'gi');
+      return raw.split(re).map((part, idx) =>
+        idx % 2 === 1 ? `<mark class="search-hl">${escapeHtml(part)}</mark>` : escapeHtml(part)
+      ).join('');
+    }
+
+    function parseQtyParts(qtyStr) {
+      const s = String(qtyStr == null ? '' : qtyStr).trim();
+      const match = s.match(/^(\d+)\s*(.*)$/);
+      if (match) {
+        return {
+          num: Math.max(0, parseInt(match[1], 10) || 0),
+          unit: (match[2] || '개').trim() || '개'
+        };
+      }
+      const anyNum = s.match(/(\d+)/);
+      return {
+        num: anyNum ? Math.max(0, parseInt(anyNum[1], 10)) : 0,
+        unit: '개'
+      };
+    }
+
+    function parseQtyNum(qtyStr) {
+      return parseQtyParts(qtyStr).num;
+    }
+
+    function normalizeQtyString(raw) {
+      const trimmed = String(raw == null ? '' : raw).trim();
+      if (!trimmed) return '0개';
+      if (/^\d+$/.test(trimmed)) return `${Math.max(0, parseInt(trimmed, 10))}개`;
+      return trimmed;
+    }
+
+    function getTimestamp() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      return `${y}.${m}.${d} ${hh}:${mm}`;
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    /**
+     * 정확한 숫자 및 범위 토큰 매칭
+     */
+    function zoneMatches(itemZone, targetZone) {
+      if (targetZone === 'ALL') return true;
+      const raw = String(itemZone || '').trim();
+      const target = String(targetZone || '').trim();
+      if (!raw || !target) return false;
+      if (raw === target) return true;
+
+      const tokens = raw.split(',').map(t => t.trim()).filter(Boolean);
+
+      if (/^\d+$/.test(target)) {
+        const targetNum = parseInt(target, 10);
+        for (let i = 0; i < tokens.length; i++) {
+          const token = tokens[i];
+          if (/^\d+$/.test(token) && parseInt(token, 10) === targetNum) return true;
+          const rangeMatch = token.match(/^(\d+)\s*[~\-]\s*(\d+)$/);
+          if (rangeMatch) {
+            const start = parseInt(rangeMatch[1], 10);
+            const end = parseInt(rangeMatch[2], 10);
+            if (targetNum >= start && targetNum <= end) return true;
+          }
+        }
+        return false;
+      }
+
+      const compactTarget = target.replace(/\s+/g, '');
+      return tokens.some(t => t.replace(/\s+/g, '') === compactTarget);
+    }
+
+    function itemMatchesSearch(item, query) {
+      if (!query) return true;
+      const q = query.toLowerCase();
+      if (
+        String(item.name || '').toLowerCase().includes(q) ||
+        String(item.zone || '').toLowerCase().includes(q) ||
+        String(item.cat || '').toLowerCase().includes(q) ||
+        String(item.note || '').toLowerCase().includes(q)
+      ) {
+        return true;
+      }
+      if (/^\d+$/.test(query.trim()) && zoneMatches(item.zone, query.trim())) return true;
+      return false;
+    }
+
+    function getItemsForZone(tab, zoneId) {
+      return appState[tab].filter(item => zoneMatches(item.zone, zoneId));
+    }
+
+    function getZoneMeta(tab, zoneId) {
+      const items = getItemsForZone(tab, zoneId);
+      const equipItems = items.filter(i => i.cat !== '개인물품');
+      return { allCount: items.length, equipCount: equipItems.length, hasEquip: equipItems.length > 0 };
+    }
+
+    function getZoneTotalQty(tab, zoneId) {
+      return getItemsForZone(tab, zoneId).reduce((sum, item) => sum + parseQtyNum(item.qty), 0);
+    }
+
+    // ==================== 최상단 내·외부 통합 즉시 검색 ====================
+    function handleSearchInput() {
+      searchQuery = document.getElementById('searchInput').value.trim();
+      document.getElementById('clearSearchBtn').classList.toggle('show', searchQuery.length > 0);
+      renderGlobalSearchResults();
+      renderEquipmentList();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.remove('show');
+      renderGlobalSearchResults();
+      renderEquipmentList();
+    }
+
+    function renderGlobalSearchResults() {
+      const panel = document.getElementById('globalSearchPanel');
+      const countsEl = document.getElementById('gsCounts');
+      const listEl = document.getElementById('gsResultList');
+
+      if (!searchQuery) {
+        panel.classList.remove('open');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const innerHits = appState.inner.filter(i => itemMatchesSearch(i, searchQuery)).map(item => ({ tab: 'inner', item }));
+      const outerHits = appState.outer.filter(i => itemMatchesSearch(i, searchQuery)).map(item => ({ tab: 'outer', item }));
+      const combined = [...innerHits, ...outerHits];
+      countsEl.textContent = `총 ${combined.length}건 (내부 ${innerHits.length} · 외부 ${outerHits.length})`;
+
+      if (combined.length === 0) {
+        listEl.innerHTML = `<div class="gs-empty">'<strong>${escapeHtml(searchQuery)}</strong>'에 일치하는 장비가 없습니다.</div>`;
+      } else {
+        listEl.innerHTML = combined.map(({ tab, item }) => {
+          const tabLabel = tab === 'inner' ? '내부' : '외부';
+          const zoneHtml = highlightMatch(item.zone, searchQuery);
+          const nameHtml = highlightMatch(item.name, searchQuery);
+          const noteHtml = item.note ? highlightMatch(item.note, searchQuery) : '';
+          return `
+            <button type="button" class="gs-item" onclick="jumpToSearchResult('${tab}', ${item.id})">
+              <div class="gs-item-main">
+                <div class="gs-badges">
+                  <span class="gs-tab-badge ${tab}">${tabLabel}</span>
+                  <span class="gs-zone-badge">위치 ${zoneHtml}</span>
+                  <span class="gs-cat-text">${escapeHtml(item.cat)}</span>
+                </div>
+                <div class="gs-name-row">
+                  <span class="gs-name">${nameHtml}</span>
+                  <span class="gs-qty">${escapeHtml(item.qty)}</span>
+                </div>
+                ${noteHtml ? `<span class="gs-note">비고: ${noteHtml}</span>` : ''}
+              </div>
+              <span class="gs-go-btn">위치 ▸</span>
+            </button>
+          `;
+        }).join('');
+      }
+      panel.classList.add('open');
+    }
+
+    function jumpToSearchResult(tab, itemId) {
+      const target = appState[tab].find(x => x.id === itemId);
+      if (!target) return;
+
+      currentTab = tab;
+      selectedCategory = 'ALL';
+      const presets = tab === 'inner' ? INNER_PRESETS : OUTER_PRESETS;
+      const matchedPreset = presets.find(z => zoneMatches(target.zone, z));
+      selectedZone = matchedPreset || String(target.zone || 'ALL').trim() || 'ALL';
+
+      if (!diagramExpanded) {
+        setDiagramExpanded(true);
+        document.getElementById('diagramExpandToggle').checked = true;
+      }
+
+      renderAll();
+      document.getElementById('diagramPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`📍 [${tab === 'inner' ? '내부' : '외부'} · 위치 ${target.zone}] ${target.name}`);
+    }
+
+    // ==================== 탭, 복사 범위, 필터 제어 ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      selectedZone = 'ALL';
+      selectedCategory = 'ALL';
+      renderAll();
+    }
+
+    function setCopyScope(scope) {
+      copyScope = scope;
+      uiPrefs.copyScope = scope;
+      saveUiPrefs();
+      renderScopeButtons();
+      showToast(`복사 범위: ${scope === 'all' ? '내·외부 전체' : (currentTab === 'inner' ? '현재 탭(내부)' : '현재 탭(외부)')}`);
+    }
+
+    async function setIncludeDiagram(checked, fromModal = false) {
+      includeDiagram = Boolean(checked);
+      uiPrefs.includeDiagram = includeDiagram;
+      saveUiPrefs();
+      const drawerCheck = document.getElementById('includeDiagramCheck');
+      const modalCheck = document.getElementById('modalIncludeDiagramCheck');
+      if (drawerCheck) drawerCheck.checked = includeDiagram;
+      if (modalCheck) modalCheck.checked = includeDiagram;
+      renderScopeButtons();
+
+      const modalOpen = document.getElementById('imagePreviewModal').classList.contains('open');
+      if (fromModal || modalOpen) {
+        await regeneratePreviewImage();
+        showToast(includeDiagram ? '🚌 버스 도면을 포함하여 이미지를 갱신했습니다' : '📋 장비 목록만 포함하여 이미지를 갱신했습니다');
+      } else {
+        showToast(includeDiagram ? '🚌 이미지 복사에 버스 도면 포함' : '📋 이미지 복사에 장비 목록만 포함');
+      }
+    }
+
+    function selectZone(zoneId) {
+      selectedZone = (selectedZone === zoneId && zoneId !== 'ALL') ? 'ALL' : zoneId;
+      renderDiagram();
+      renderZoneChips();
+      renderZoneDetail();
+      renderEquipmentList();
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = (selectedCategory === cat && cat !== 'ALL') ? 'ALL' : cat;
+      renderKpiCatStrip();
+      renderEquipmentList();
+    }
+
+    function focusZoneFromItem(zoneStr) {
+      const presets = currentTab === 'inner' ? INNER_PRESETS : OUTER_PRESETS;
+      const found = presets.find(z => zoneMatches(zoneStr, z));
+      if (!diagramExpanded) {
+        setDiagramExpanded(true);
+        document.getElementById('diagramExpandToggle').checked = true;
+      }
+      if (found) {
+        selectedZone = found;
+        renderDiagram();
+        renderZoneChips();
+        renderZoneDetail();
+        renderEquipmentList();
+        document.getElementById('diagramPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`[위치 ${found}] 구역을 배치도에 표시했습니다`);
+      } else {
+        selectedZone = zoneStr;
+        renderZoneChips();
+        renderZoneDetail();
+        renderEquipmentList();
+      }
+    }
+
+    // ==================== 화면 렌더링 ====================
+    function renderHeader() {
+      document.getElementById('unitNameDisplay').textContent = `[${appState.unitName}]`;
+      document.title = `[${appState.unitName}] 경찰버스 탑재 장비 안내 2.0`;
+      renderScopeButtons();
+    }
+
+    function renderScopeButtons() {
+      const currBtn = document.getElementById('scopeCurrentBtn');
+      const allBtn = document.getElementById('scopeAllBtn');
+      const badge = document.getElementById('quickScopeBadge');
+      currBtn.textContent = currentTab === 'inner' ? '현재 탭' : '현재 탭';
+      currBtn.classList.toggle('active', copyScope === 'current');
+      allBtn.classList.toggle('active', copyScope === 'all');
+
+      const scopeText = copyScope === 'all' ? '전체' : (currentTab === 'inner' ? '내부' : '외부');
+      const diagText = includeDiagram ? '도면' : '목록';
+      badge.textContent = `${scopeText}·${diagText} ▾`;
+    }
+
+    function renderTabs() {
+      document.getElementById('tabInnerBtn').classList.toggle('active', currentTab === 'inner');
+      document.getElementById('tabOuterBtn').classList.toggle('active', currentTab === 'outer');
+      document.getElementById('tabInnerCount').textContent = `${appState.inner.length}종`;
+      document.getElementById('tabOuterCount').textContent = `${appState.outer.length}종`;
+      document.getElementById('diagramHeading').textContent =
+        currentTab === 'inner' ? '📍 내부 배치도 (보관함·실내)' : '📍 외부 배치도 (측면 적재함)';
+    }
+
+    function renderKpiCatStrip() {
+      const list = appState[currentTab];
+      const totalTypes = list.length;
+      const totalQty = list.reduce((sum, item) => sum + parseQtyNum(item.qty), 0);
+
+      const baseCats = currentTab === 'inner'
+        ? ['일반장비', '재난장비', '화학장비', '개인물품']
+        : ['개인장비', '일반장비', '구조장비'];
+      const cats = Array.from(new Set([...baseCats, ...list.map(i => i.cat)]));
+
+      let html = `
+        <span class="kpi-total-pill">총 ${totalTypes}종 · <strong>${totalQty}개</strong></span>
+        <button type="button" class="cat-pill ${selectedCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">전체</button>
+      `;
+
+      cats.forEach(cat => {
+        const qtySum = list.filter(i => i.cat === cat).reduce((s, x) => s + parseQtyNum(x.qty), 0);
+        const shortCat = cat.replace('장비', '').replace('물품', '');
+        html += `
+          <button type="button" class="cat-pill ${selectedCategory === cat ? 'active' : ''}" onclick="selectCategory('${escapeHtml(cat)}')">
+            <span>${escapeHtml(shortCat)}</span>
+            <span class="cat-pill-num">${qtySum}</span>
+          </button>
+        `;
+      });
+
+      document.getElementById('kpiCatStrip').innerHTML = html;
+    }
+
+    // ==================== SVG 버스 내·외부 배치도 ====================
+    function renderDiagram() {
+      document.getElementById('showAllZoneBtn').classList.toggle('dimmed', selectedZone === 'ALL');
+      document.getElementById('svgDiagramWrap').innerHTML =
+        currentTab === 'inner' ? buildInnerBusSvg() : buildOuterBusSvg();
+    }
+
+    function buildInnerBusSvg() {
+      const drawLocker = (zoneId, x, y, w, h, isMainDefault = false) => {
+        const meta = getZoneMeta('inner', zoneId);
+        const isSelected = selectedZone === zoneId;
+        const isMain = isMainDefault || meta.hasEquip;
+
+        let fill = isMain ? '#1d4ed8' : '#e2e8f0';
+        let stroke = isMain ? '#1e3a8a' : '#94a3b8';
+        let textFill = isMain ? '#ffffff' : '#334155';
+
+        if (isSelected) { fill = '#facc15'; stroke = '#a16207'; textFill = '#0b1d3a'; }
+
+        const badge = meta.hasEquip
+          ? `<circle cx="${x + w - 5}" cy="${y + 5}" r="8" fill="${isSelected ? '#0b1d3a' : '#facc15'}" stroke="#ffffff" stroke-width="1.5"/>
+             <text x="${x + w - 5}" y="${y + 8.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isSelected ? '#ffffff' : '#0b1d3a'}">${meta.equipCount}</text>`
+          : '';
+
+        return `
+          <g class="svg-hotspot ${isSelected ? 'selected' : ''}" onclick="selectZone('${zoneId}')">
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${isSelected ? 2.5 : 1.6}"/>
+            <text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="${textFill}">${zoneId}</text>
+            ${badge}
+          </g>
+        `;
+      };
+
+      const drawCircleZone = (zoneId, cx, cy, r = 17) => {
+        const meta = getZoneMeta('inner', zoneId);
+        const isSelected = selectedZone === zoneId;
+        let fill = meta.hasEquip ? '#1d4ed8' : '#e2e8f0';
+        let stroke = meta.hasEquip ? '#1e3a8a' : '#94a3b8';
+        let textFill = meta.hasEquip ? '#ffffff' : '#334155';
+
+        if (isSelected) { fill = '#facc15'; stroke = '#a16207'; textFill = '#0b1d3a'; }
+
+        const badge = meta.hasEquip
+          ? `<circle cx="${cx + r - 2}" cy="${cy - r + 2}" r="8" fill="${isSelected ? '#0b1d3a' : '#facc15'}" stroke="#ffffff" stroke-width="1.5"/>
+             <text x="${cx + r - 2}" y="${cy - r + 5.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isSelected ? '#ffffff' : '#0b1d3a'}">${meta.equipCount}</text>`
+          : '';
+
+        return `
+          <g class="svg-hotspot ${isSelected ? 'selected' : ''}" onclick="selectZone('${zoneId}')">
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${isSelected ? 2.5 : 1.8}"/>
+            <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="${textFill}">${zoneId}</text>
+            ${badge}
+          </g>
+        `;
+      };
+
+      let seats = '';
+      [148, 206, 264, 322, 476, 534].forEach(sx => {
+        seats += `<rect x="${sx}" y="94" width="36" height="24" rx="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>`;
+        seats += `<rect x="${sx + 28}" y="96" width="6" height="20" rx="2" fill="#94a3b8"/>`;
+      });
+      [148, 206, 264, 322, 380, 438, 496].forEach(sx => {
+        seats += `<rect x="${sx}" y="182" width="36" height="24" rx="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>`;
+        seats += `<rect x="${sx + 28}" y="184" width="6" height="20" rx="2" fill="#94a3b8"/>`;
+        seats += `<rect x="${sx}" y="210" width="36" height="24" rx="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>`;
+        seats += `<rect x="${sx + 28}" y="212" width="6" height="20" rx="2" fill="#94a3b8"/>`;
+      });
+      [96, 130, 174, 208].forEach(sy => {
+        seats += `<rect x="604" y="${sy}" width="26" height="24" rx="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>`;
+      });
+
+      const underMeta = getZoneMeta('inner', '2(좌석하단)');
+      const underSel = selectedZone === '2(좌석하단)';
+      const underFill = underSel ? '#facc15' : '#d97706';
+      const underStroke = underSel ? '#a16207' : '#92400e';
+      const underText = underSel ? '#0b1d3a' : '#ffffff';
+
+      return `
+        <svg viewBox="0 0 700 320" width="100%" style="display:block;user-select:none;" role="img" aria-label="경찰버스 내부 장비 배치도">
+          <text x="16" y="34" font-size="11.5" font-weight="800" fill="#64748b">상단 보관함</text>
+          ${drawLocker('1', 138, 12, 54, 36, false)}
+          ${drawLocker('2', 198, 12, 54, 36, true)}
+          ${drawLocker('3', 258, 12, 54, 36, false)}
+          ${drawLocker('4', 318, 12, 54, 36, true)}
+          <rect x="386" y="14" width="68" height="32" rx="7" fill="#0b1d3a"/>
+          <text x="420" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#facc15">중 문</text>
+          ${drawLocker('5', 468, 12, 54, 36, false)}
+          ${drawLocker('6', 528, 12, 54, 36, false)}
+
+          <path d="M 55 72 L 645 72 Q 672 72 672 98 L 672 222 Q 672 248 645 248 L 55 248 Q 22 248 22 214 L 22 106 Q 22 72 55 72 Z"
+                fill="#ffffff" stroke="#0b1d3a" stroke-width="3"/>
+          <path d="M 42 84 Q 30 160 42 236" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+
+          <rect x="54" y="176" width="58" height="58" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+          <circle cx="72" cy="205" r="11" fill="none" stroke="#334155" stroke-width="2.5"/>
+          <text x="83" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">운전석</text>
+          <rect x="54" y="76" width="58" height="20" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+          <text x="83" y="90" text-anchor="middle" font-size="10" font-weight="800" fill="#1e40af">앞문</text>
+
+          <line x1="125" y1="160" x2="592" y2="160" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <text x="150" y="154" font-size="10" font-weight="700" fill="#94a3b8">중앙 통로</text>
+
+          <rect x="386" y="74" width="68" height="50" rx="4" fill="#f8fafc" stroke="#0b1d3a" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <text x="420" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">중문 계단</text>
+
+          ${seats}
+
+          <g class="svg-hotspot ${underSel ? 'selected' : ''}" onclick="selectZone('2(좌석하단)')">
+            <rect x="184" y="122" width="84" height="27" rx="7" fill="${underFill}" stroke="${underStroke}" stroke-width="${underSel ? 2.5 : 1.6}"/>
+            <text x="226" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="${underText}">2(좌석하단)</text>
+            ${underMeta.hasEquip ? `
+              <circle cx="264" cy="125" r="7.5" fill="${underSel ? '#0b1d3a' : '#facc15'}" stroke="#ffffff" stroke-width="1.4"/>
+              <text x="264" y="128.5" text-anchor="middle" font-size="9" font-weight="800" fill="${underSel ? '#ffffff' : '#0b1d3a'}">${underMeta.equipCount}</text>
+            ` : ''}
+          </g>
+
+          ${drawCircleZone('14', 368, 126, 17)}
+          ${drawCircleZone('15', 420, 126, 17)}
+          ${drawCircleZone('16', 650, 160, 18)}
+
+          <text x="16" y="292" font-size="11.5" font-weight="800" fill="#64748b">하단 보관함</text>
+          ${drawLocker('7', 138, 270, 54, 36, false)}
+          ${drawLocker('8', 198, 270, 54, 36, false)}
+          ${drawLocker('9', 258, 270, 54, 36, false)}
+          ${drawLocker('10', 318, 270, 54, 36, false)}
+          ${drawLocker('11', 378, 270, 54, 36, false)}
+          ${drawLocker('12', 438, 270, 54, 36, false)}
+          ${drawLocker('13', 498, 270, 54, 36, false)}
+        </svg>
+      `;
+    }
+
+    function buildOuterBusSvg() {
+      const drawCargoBay = (zoneId, x, y, w, h) => {
+        const meta = getZoneMeta('outer', zoneId);
+        const isSelected = selectedZone === zoneId;
+        const fill = isSelected ? '#facc15' : (meta.hasEquip ? '#1d4ed8' : '#94a3b8');
+        const stroke = isSelected ? '#a16207' : (meta.hasEquip ? '#1e3a8a' : '#64748b');
+        const textFill = isSelected ? '#0b1d3a' : '#ffffff';
+
+        return `
+          <g class="svg-hotspot ${isSelected ? 'selected' : ''}" onclick="selectZone('${zoneId}')">
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${isSelected ? '#fef9c3' : '#eff6ff'}" stroke="${fill}" stroke-width="${isSelected ? 3 : 2}"/>
+            <circle cx="${x + w / 2}" cy="${y + h / 2}" r="15" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+            <text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="${textFill}">${zoneId}</text>
+            ${meta.hasEquip ? `
+              <circle cx="${x + w - 8}" cy="${y + 8}" r="8" fill="${isSelected ? '#0b1d3a' : '#facc15'}" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="${x + w - 8}" y="${y + 11.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isSelected ? '#ffffff' : '#0b1d3a'}">${meta.equipCount}</text>
+            ` : ''}
+          </g>
+        `;
+      };
+
+      return `
+        <svg viewBox="0 0 700 390" width="100%" style="display:block;user-select:none;" role="img" aria-label="경찰버스 외부 장비 배치도">
+          <text x="30" y="22" font-size="12.5" font-weight="800" fill="#64748b">조수석 측면 (우측) - 하부 적재함 1</text>
+          <g transform="translate(0, 10)">
+            <path d="M 45 24 L 638 24 Q 664 24 668 58 L 672 132 Q 672 146 656 146 L 45 146 Q 32 146 32 132 L 32 38 Q 32 24 45 24 Z"
+                  fill="#ffffff" stroke="#0b1d3a" stroke-width="2.5"/>
+            <path d="M 46 32 L 636 32 Q 654 32 658 58 L 660 80 L 46 80 Z" fill="#1e293b"/>
+            <line x1="145" y1="32" x2="145" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="255" y1="32" x2="255" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="365" y1="32" x2="365" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="475" y1="32" x2="475" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="580" y1="32" x2="580" y2="80" stroke="#475569" stroke-width="2"/>
+            <rect x="33" y="81" width="637" height="5" fill="#facc15"/>
+            <rect x="33" y="86" width="637" height="19" fill="#0b1d3a"/>
+            <rect x="33" y="105" width="637" height="4" fill="#facc15"/>
+            <text x="115" y="100" font-size="13" font-weight="800" fill="#ffffff" letter-spacing="1.5">POLICE</text>
+            <text x="530" y="100" font-size="13" font-weight="800" fill="#ffffff" letter-spacing="2">경찰</text>
+            <circle cx="486" cy="96" r="11" fill="#facc15" stroke="#0b1d3a" stroke-width="1.5"/>
+            <circle cx="486" cy="96" r="6" fill="#1d4ed8"/>
+            <rect x="295" y="30" width="46" height="114" fill="none" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="612" y="34" width="44" height="110" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+            ${drawCargoBay('1', 352, 111, 118, 33)}
+            <circle cx="176" cy="146" r="24" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="176" cy="146" r="11" fill="#cbd5e1"/>
+            <circle cx="545" cy="146" r="24" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="545" cy="146" r="11" fill="#cbd5e1"/>
+          </g>
+
+          <line x1="25" y1="196" x2="675" y2="196" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+          <text x="30" y="218" font-size="12.5" font-weight="800" fill="#64748b">운전석 측면 (좌측) - 하부 적재함 2, 3</text>
+          <g transform="translate(0, 206)">
+            <path d="M 62 24 L 655 24 Q 668 24 668 38 L 668 132 Q 668 146 655 146 L 44 146 Q 28 146 28 132 L 32 58 Q 36 24 62 24 Z"
+                  fill="#ffffff" stroke="#0b1d3a" stroke-width="2.5"/>
+            <path d="M 64 32 L 654 32 L 654 80 L 40 80 L 42 58 Q 46 32 64 32 Z" fill="#1e293b"/>
+            <line x1="120" y1="32" x2="120" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="225" y1="32" x2="225" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="335" y1="32" x2="335" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="445" y1="32" x2="445" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="555" y1="32" x2="555" y2="80" stroke="#475569" stroke-width="2"/>
+            <rect x="30" y="81" width="637" height="5" fill="#facc15"/>
+            <rect x="30" y="86" width="637" height="19" fill="#0b1d3a"/>
+            <rect x="30" y="105" width="637" height="4" fill="#facc15"/>
+            <text x="125" y="100" font-size="13" font-weight="800" fill="#ffffff" letter-spacing="2">경찰</text>
+            <circle cx="204" cy="96" r="11" fill="#facc15" stroke="#0b1d3a" stroke-width="1.5"/>
+            <circle cx="204" cy="96" r="6" fill="#1d4ed8"/>
+            <text x="515" y="100" font-size="13" font-weight="800" fill="#ffffff" letter-spacing="1.5">POLICE</text>
+            ${drawCargoBay('2', 258, 111, 110, 33)}
+            ${drawCargoBay('3', 380, 111, 110, 33)}
+            <circle cx="155" cy="146" r="24" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="155" cy="146" r="11" fill="#cbd5e1"/>
+            <circle cx="524" cy="146" r="24" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="524" cy="146" r="11" fill="#cbd5e1"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderZoneChips() {
+      const presets = currentTab === 'inner' ? INNER_PRESETS : OUTER_PRESETS;
+      const extraZones = [];
+      appState[currentTab].forEach(item => {
+        const z = String(item.zone || '').trim();
+        if (z && !presets.includes(z) && !z.includes(',') && !z.includes('~') && !extraZones.includes(z)) extraZones.push(z);
+      });
+      const allZones = [...presets, ...extraZones];
+
+      let html = `<button type="button" class="zone-chip ${selectedZone === 'ALL' ? 'all-active' : ''}" onclick="selectZone('ALL')">전체</button>`;
+      allZones.forEach(z => {
+        const meta = getZoneMeta(currentTab, z);
+        const cls = selectedZone === z ? 'active' : (meta.hasEquip ? 'has-equip' : '');
+        html += `<button type="button" class="zone-chip ${cls}" onclick="selectZone('${escapeHtml(z)}')">${escapeHtml(z)}${meta.hasEquip ? `(${meta.equipCount})` : ''}</button>`;
+      });
+      document.getElementById('zoneChipsBar').innerHTML = html;
+    }
+
+    function renderZoneDetail() {
+      const box = document.getElementById('zoneDetailBox');
+      if (selectedZone === 'ALL') {
+        const list = appState[currentTab];
+        const sum = list.reduce((acc, x) => acc + parseQtyNum(x.qty), 0);
+        box.innerHTML = `<div><strong>전체 위치</strong> · ${list.length}종 (${sum}개) · 도면 번호나 위 칩을 눌러 구역별 조회</div>`;
+        return;
+      }
+
+      const infoMap = currentTab === 'inner' ? INNER_ZONE_INFO : OUTER_ZONE_INFO;
+      const desc = infoMap[selectedZone] || `위치 ${selectedZone}`;
+      const matched = getItemsForZone(currentTab, selectedZone);
+      const sum = matched.reduce((acc, x) => acc + parseQtyNum(x.qty), 0);
+
+      if (matched.length === 0) {
+        box.innerHTML = `
+          <div class="zone-detail-top">
+            <div class="zone-detail-heading">
+              <span class="zone-badge">${escapeHtml(selectedZone)}</span>
+              <span>${escapeHtml(desc)}</span>
+              <span style="font-weight:500;color:var(--text-muted);">(등록 장비 없음)</span>
+            </div>
+            <button type="button" class="btn-zone-add" onclick="openAddModal('${escapeHtml(selectedZone)}')">+ 이 위치에 추가</button>
+          </div>
+        `;
+        return;
+      }
+
+      const pills = matched.map(item => `
+        <span class="zone-pill">
+          <strong>${escapeHtml(item.name)}</strong>
+          <span class="zone-pill-qty">${escapeHtml(item.qty)}</span>
+          ${item.note ? `<span class="zone-pill-note">${escapeHtml(item.note)}</span>` : ''}
+        </span>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="zone-detail-top">
+          <div class="zone-detail-heading">
+            <span class="zone-badge">${escapeHtml(selectedZone)}</span>
+            <span>${escapeHtml(desc)}</span>
+            <span style="font-size:11.5px;color:var(--blue);">${matched.length}종 · ${sum}개</span>
+          </div>
+          <button type="button" class="btn-zone-add" onclick="openAddModal('${escapeHtml(selectedZone)}')">+ 이 위치에 추가</button>
+        </div>
+        <div class="zone-pills">${pills}</div>
+      `;
+    }
+
+    function renderEquipmentList() {
+      const list = appState[currentTab];
+      const filtered = list.filter(item =>
+        zoneMatches(item.zone, selectedZone) &&
+        (selectedCategory === 'ALL' || item.cat === selectedCategory) &&
+        itemMatchesSearch(item, searchQuery)
+      );
+
+      document.getElementById('listHeading').textContent = selectedZone === 'ALL'
+        ? `${currentTab === 'inner' ? '내부' : '외부'} 탑재 장비`
+        : `[위치 ${selectedZone}] 탑재 장비`;
+      document.getElementById('filteredCountPill').textContent = `${filtered.length}건`;
+
+      const container = document.getElementById('equipmentList');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>조건에 맞는 장비가 없습니다.</strong>
+            <div style="font-size:11.5px;margin-top:3px;color:var(--text-muted);">검색어나 위치·구분 필터를 해제해 보세요.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const shortCat = item.cat.replace('장비', '').replace('물품', '');
+        return `
+          <div class="equip-card">
+            <div class="equip-row-1">
+              <span class="cat-badge cat-${escapeHtml(item.cat)}">${escapeHtml(shortCat)}</span>
+              <div class="zone-pill-edit">
+                <button type="button" class="btn-locate" onclick="focusZoneFromItem('${escapeHtml(item.zone)}')" title="배치도에서 위치 보기">📍</button>
+                <input type="text" class="zone-input" value="${escapeHtml(item.zone)}" onchange="updateField(${item.id}, 'zone', this.value)" aria-label="위치(연번)" />
+              </div>
+              <input type="text" class="name-input" value="${escapeHtml(item.name)}" onchange="updateField(${item.id}, 'name', this.value)" aria-label="장비명" />
+              <button type="button" class="btn-delete-x" onclick="confirmDeleteItem(${item.id})" title="장비 삭제" aria-label="장비 삭제">✕</button>
+            </div>
+
+            <div class="equip-row-2">
+              <div class="qty-stepper">
+                <button type="button" class="btn-step btn-step-minus" onclick="stepQty(${item.id}, -1)" aria-label="수량 감소">−</button>
+                <input type="text" class="qty-input" value="${escapeHtml(item.qty)}" onchange="updateQty(${item.id}, this.value)" aria-label="수량 입력" />
+                <button type="button" class="btn-step btn-step-plus" onclick="stepQty(${item.id}, 1)" aria-label="수량 증가">+</button>
+              </div>
+              <input type="text" class="note-input" value="${escapeHtml(item.note)}" placeholder="${NOTE_PLACEHOLDER}" onchange="updateField(${item.id}, 'note', this.value)" aria-label="비고" />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderGlobalSearchResults();
+      renderTabs();
+      renderKpiCatStrip();
+      renderDiagram();
+      renderZoneChips();
+      renderZoneDetail();
+      renderEquipmentList();
+    }
+
+    // ==================== 데이터 인라인 편집 & 신규 추가 모달 ====================
+    function updateField(id, field, value) {
+      const target = appState[currentTab].find(x => x.id === id);
+      if (!target) return;
+      target[field] = String(value == null ? '' : value).trim();
+      saveState(true, '수정 내용이 자동 저장되었습니다');
+      renderGlobalSearchResults();
+      renderKpiCatStrip();
+      renderDiagram();
+      renderZoneChips();
+      renderZoneDetail();
+    }
+
+    function updateQty(id, value) {
+      const target = appState[currentTab].find(x => x.id === id);
+      if (!target) return;
+      target.qty = normalizeQtyString(value);
+      saveState(true, `${target.name}: ${target.qty}`);
+      renderGlobalSearchResults();
+      renderKpiCatStrip();
+      renderZoneDetail();
+      renderEquipmentList();
+    }
+
+    function stepQty(id, delta) {
+      const target = appState[currentTab].find(x => x.id === id);
+      if (!target) return;
+      const { num, unit } = parseQtyParts(target.qty);
+      target.qty = `${Math.max(0, num + delta)}${unit}`;
+      saveState(true, `${target.name}: ${target.qty}`);
+      renderGlobalSearchResults();
+      renderKpiCatStrip();
+      renderZoneDetail();
+      renderEquipmentList();
+    }
+
+    function openAddModal(presetZone = '') {
+      const presets = currentTab === 'inner' ? INNER_PRESETS : OUTER_PRESETS;
+      document.getElementById('addModalHeading').textContent =
+        currentTab === 'inner' ? '➕ 내부 신규 장비 추가' : '➕ 외부 신규 장비 추가';
+
+      document.getElementById('addZonePresets').innerHTML = `
+        <span class="preset-label">빠른 선택:</span>
+        ${presets.map(z => `<button type="button" class="preset-btn" onclick="document.getElementById('newZone').value='${escapeHtml(z)}'">${escapeHtml(z)}</button>`).join('')}
+      `;
+
+      document.getElementById('newZone').value = presetZone || (selectedZone !== 'ALL' ? selectedZone : '');
+      document.getElementById('newName').value = '';
+      document.getElementById('newQty').value = '0개';
+      document.getElementById('newNote').value = '';
+
+      document.getElementById('addModal').classList.add('open');
+      setTimeout(() => {
+        if (!document.getElementById('newZone').value) document.getElementById('newZone').focus();
+        else document.getElementById('newName').focus();
+      }, 60);
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.remove('open');
+    }
+
+    function submitAddItem(event) {
+      event.preventDefault();
+      const cat = document.getElementById('newCat').value;
+      const zone = document.getElementById('newZone').value.trim();
+      const name = document.getElementById('newName').value.trim();
+      const qty = normalizeQtyString(document.getElementById('newQty').value);
+      const note = document.getElementById('newNote').value.trim();
+
+      if (!zone || !name) {
+        showToast('위치(연번)와 장비명을 입력해 주세요');
+        return;
+      }
+
+      appState[currentTab].push({ id: Date.now(), cat, zone, name, qty, note });
+      closeAddModal();
+      saveState(true, `'${name}' 장비가 추가되었습니다`);
+      renderAll();
+    }
+
+    // ==================== 소속 부대명 변경 모달 ====================
+    function openUnitModal() {
+      const input = document.getElementById('unitNameInput');
+      input.value = appState.unitName;
+      document.getElementById('unitModal').classList.add('open');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeUnitModal() {
+      document.getElementById('unitModal').classList.remove('open');
+    }
+
+    function saveUnitName() {
+      const val = document.getElementById('unitNameInput').value.trim().replace(/^\[|\]$/g, '');
+      if (!val) {
+        showToast('소속 부대명을 입력해 주세요');
+        return;
+      }
+      appState.unitName = val;
+      saveState(true, `소속이 [${val}](으)로 변경되었습니다`);
+      closeUnitModal();
+      renderHeader();
+    }
+
+    document.getElementById('unitNameInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); saveUnitName(); }
+    });
+
+    // ==================== 커스텀 확인 모달 ====================
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.remove('open');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirmModal();
+    });
+
+    function confirmDeleteItem(id) {
+      const target = appState[currentTab].find(x => x.id === id);
+      if (!target) return;
+      openConfirmModal(
+        '장비 삭제',
+        `'${target.name}' (위치 ${target.zone}) 항목을 삭제하시겠습니까?`,
+        () => {
+          appState[currentTab] = appState[currentTab].filter(x => x.id !== id);
+          saveState(true, `'${target.name}' 항목이 삭제되었습니다`);
+          renderAll();
+        }
+      );
+    }
+
+    function confirmResetAll() {
+      openConfirmModal(
+        '기본값 초기화',
+        '수정·추가한 모든 내역과 소속명을 초기 기본값([0기 00제대], 전 품목 0개)으로 되돌리시겠습니까?',
+        () => {
+          appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          selectedZone = 'ALL';
+          selectedCategory = 'ALL';
+          clearSearch();
+          saveState(true, '기본값으로 초기화되었습니다');
+          renderAll();
+        }
+      );
+    }
+
+    // ==================== 1. 📝 텍스트 복사 ====================
+    function getTargetSections(scope = copyScope) {
+      if (scope === 'all') {
+        return [
+          { key: 'inner', title: '내부 장비', items: appState.inner },
+          { key: 'outer', title: '외부 장비', items: appState.outer }
+        ];
+      }
+      return currentTab === 'inner'
+        ? [{ key: 'inner', title: '내부 장비', items: appState.inner }]
+        : [{ key: 'outer', title: '외부 장비', items: appState.outer }];
+    }
+
+    function copyTextSummary() {
+      const timestamp = getTimestamp();
+      const sections = getTargetSections();
+      let text = `[${appState.unitName}] 경찰버스 탑재 장비 현황 (${timestamp})\n`;
+
+      sections.forEach(sec => {
+        const totalQty = sec.items.reduce((s, x) => s + parseQtyNum(x.qty), 0);
+        text += `\n■ ${sec.title} (총 ${sec.items.length}종 / ${totalQty}개)\n`;
+        sec.items.forEach(item => {
+          const notePart = item.note ? ` / 비고: ${item.note}` : '';
+          text += `[${item.cat} | 위치 ${item.zone}] ${item.name} - ${item.qty}${notePart}\n`;
+        });
+      });
+
+      if (copyTextFallback(text.trim())) {
+        const scopeText = copyScope === 'all' ? '내·외부 전체' : (currentTab === 'inner' ? '내부 장비' : '외부 장비');
+        showToast(`📝 ${scopeText} 텍스트가 복사되었습니다`);
+      } else {
+        showToast('복사에 실패했습니다. 다시 시도해 주세요');
+      }
+    }
+
+    // ==================== 2. 🖼️ HTML5 Canvas 이미지 복사 ====================
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, maxW, maxLines = 2) {
+      const s = String(text || '');
+      if (ctx.measureText(s).width <= maxW) return [s];
+      const lines = [];
+      let current = '';
+      for (let i = 0; i < s.length; i++) {
+        const next = current + s[i];
+        if (ctx.measureText(next).width > maxW && current.length > 0) {
+          lines.push(current);
+          current = s[i];
+          if (lines.length === maxLines - 1) break;
+        } else {
+          current = next;
+        }
+      }
+      if (current) {
+        let last = current;
+        if (lines.length === maxLines - 1 && ctx.measureText(last).width > maxW) {
+          while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+          last += '…';
+        }
+        lines.push(last);
+      }
+      return lines;
+    }
+
+    function drawInnerDiagramOnCanvas(ctx, x, y, w, h, FONT) {
+      drawRoundRect(ctx, x, y, w, h, 10);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.font = `800 13.5px ${FONT}`;
+      ctx.fillStyle = '#0b1d3a';
+      ctx.fillText('■ 내부 배치도 (보관함 1~13 / 실내 14~16, 2(좌석하단))', x + 16, y + 22);
+
+      ctx.textAlign = 'right';
+      ctx.font = `600 11px ${FONT}`;
+      ctx.fillStyle = '#475569';
+      ctx.fillText('※ 노란 테두리: 탑재 수량 1개 이상 구역', x + w - 16, y + 22);
+
+      const drawLockerBox = (zoneId, lx, ly, lw, lh, isKeyZone) => {
+        const qtySum = getZoneTotalQty('inner', zoneId);
+        const hasQty = qtySum > 0;
+        drawRoundRect(ctx, lx, ly, lw, lh, 7);
+        ctx.fillStyle = isKeyZone ? '#1d4ed8' : '#334155';
+        ctx.fill();
+        ctx.strokeStyle = hasQty ? '#facc15' : (isKeyZone ? '#1e3a8a' : '#1e293b');
+        ctx.lineWidth = hasQty ? 2.6 : 1.4;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `800 13px ${FONT}`;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(zoneId, lx + lw / 2, ly + lh / 2 + 0.5);
+
+        if (hasQty) {
+          ctx.beginPath();
+          ctx.arc(lx + lw - 5, ly + 5, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#facc15';
+          ctx.fill();
+          ctx.strokeStyle = '#0b1d3a';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      };
+
+      const topRowY = y + 42;
+      ctx.textAlign = 'left';
+      ctx.font = `800 12px ${FONT}`;
+      ctx.fillStyle = '#334155';
+      ctx.fillText('상단 보관함', x + 20, topRowY + 16);
+
+      const lockerW = 66, lockerH = 32, lockerGap = 10, startX = x + 114;
+      ['1', '2', '3', '4'].forEach((z, idx) => drawLockerBox(z, startX + idx * (lockerW + lockerGap), topRowY, lockerW, lockerH, z === '2' || z === '4'));
+
+      const midDoorX = startX + 4 * (lockerW + lockerGap) + 8;
+      drawRoundRect(ctx, midDoorX, topRowY + 2, 76, 28, 6);
+      ctx.fillStyle = '#0b1d3a';
+      ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.font = `800 12px ${FONT}`;
+      ctx.fillStyle = '#facc15';
+      ctx.fillText('중 문', midDoorX + 38, topRowY + 16.5);
+
+      const rightStartX = midDoorX + 86;
+      ['5', '6'].forEach((z, idx) => drawLockerBox(z, rightStartX + idx * (lockerW + lockerGap), topRowY, lockerW, lockerH, false));
+
+      const busX = x + 28, busY = topRowY + 46, busW = w - 56, busH = 172;
+      drawRoundRect(ctx, busX, busY, busW, busH, 24);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#0b1d3a';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(busX + 20, busY + 16);
+      ctx.quadraticCurveTo(busX + 8, busY + busH / 2, busX + 20, busY + busH - 16);
+      ctx.strokeStyle = '#1d4ed8';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      drawRoundRect(ctx, busX + 34, busY + 102, 64, 56, 8);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fill();
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(busX + 54, busY + 130, 11, 0, Math.PI * 2);
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.font = `800 10.5px ${FONT}`;
+      ctx.fillStyle = '#475569';
+      ctx.fillText('운전석', busX + 66, busY + 93);
+
+      drawRoundRect(ctx, busX + 34, busY + 10, 64, 22, 5);
+      ctx.fillStyle = '#dbeafe';
+      ctx.fill();
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.font = `800 10.5px ${FONT}`;
+      ctx.fillStyle = '#1e40af';
+      ctx.fillText('앞문', busX + 66, busY + 21.5);
+
+      ctx.beginPath();
+      ctx.setLineDash([6, 5]);
+      ctx.moveTo(busX + 110, busY + 86);
+      ctx.lineTo(busX + busW - 92, busY + 86);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.textAlign = 'left';
+      ctx.font = `700 10px ${FONT}`;
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('중앙 통로', busX + 126, busY + 80);
+
+      const drawSeat = (sx, sy, sw = 44, sh = 24) => {
+        drawRoundRect(ctx, sx, sy, sw, sh, 5);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fill();
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(sx + sw - 7, sy + 3, 4, sh - 6);
+      };
+
+      [120, 188, 256, 324, 524, 592, 660].forEach(dx => drawSeat(busX + dx, busY + 14));
+      drawRoundRect(ctx, busX + 412, busY + 6, 86, 46, 5);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+      ctx.strokeStyle = '#0b1d3a';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.font = `700 10.5px ${FONT}`;
+      ctx.fillStyle = '#475569';
+      ctx.fillText('중문 계단', busX + 455, busY + 22);
+
+      [120, 188, 256, 324, 392, 460, 528, 596, 664].forEach(dx => {
+        drawSeat(busX + dx, busY + 106);
+        drawSeat(busX + dx, busY + 136);
+      });
+      [16, 50, 96, 130].forEach(dy => drawSeat(busX + busW - 82, busY + dy, 28, 24));
+
+      const underQty = getZoneTotalQty('inner', '2(좌석하단)');
+      const ux = busX + 168, uy = busY + 46;
+      drawRoundRect(ctx, ux, uy, 92, 27, 7);
+      ctx.fillStyle = '#d97706';
+      ctx.fill();
+      ctx.strokeStyle = underQty > 0 ? '#facc15' : '#92400e';
+      ctx.lineWidth = underQty > 0 ? 2.6 : 1.5;
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.font = `800 11.5px ${FONT}`;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('2(좌석하단)', ux + 46, uy + 14);
+
+      const drawSpecialCircle = (zoneId, cx, cy, bgFill, strokeCol) => {
+        const qtySum = getZoneTotalQty('inner', zoneId);
+        ctx.beginPath();
+        ctx.arc(cx, cy, 17, 0, Math.PI * 2);
+        ctx.fillStyle = bgFill;
+        ctx.fill();
+        ctx.strokeStyle = qtySum > 0 ? '#facc15' : strokeCol;
+        ctx.lineWidth = qtySum > 0 ? 3 : 1.8;
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `800 13px ${FONT}`;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(zoneId, cx, cy + 0.5);
+      };
+
+      drawSpecialCircle('14', busX + 392, busY + 56, '#dc2626', '#991b1b');
+      drawSpecialCircle('15', busX + 455, busY + 56, '#1d4ed8', '#1e3a8a');
+      drawSpecialCircle('16', busX + busW - 28, busY + busH / 2, '#dc2626', '#991b1b');
+
+      const botRowY = busY + busH + 16;
+      ctx.textAlign = 'left';
+      ctx.font = `800 12px ${FONT}`;
+      ctx.fillStyle = '#334155';
+      ctx.fillText('하단 보관함', x + 20, botRowY + 16);
+      ['7', '8', '9', '10', '11', '12', '13'].forEach((z, idx) => drawLockerBox(z, startX + idx * (lockerW + lockerGap), botRowY, lockerW, lockerH, false));
+    }
+
+    function drawOuterDiagramOnCanvas(ctx, x, y, w, h, FONT) {
+      drawRoundRect(ctx, x, y, w, h, 10);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.font = `800 13.5px ${FONT}`;
+      ctx.fillStyle = '#0b1d3a';
+      ctx.fillText('■ 외부 배치도 (조수석 측면 / 운전석 측면)', x + 16, y + 22);
+
+      ctx.textAlign = 'right';
+      ctx.font = `600 11px ${FONT}`;
+      ctx.fillStyle = '#475569';
+      ctx.fillText('하부 적재함 1(조수석) · 2, 3(운전석)', x + w - 16, y + 22);
+
+      const panelGap = 18;
+      const panelW = (w - 32 - panelGap) / 2;
+      const panelY = y + 40;
+      const panelH = h - 54;
+
+      const drawSideBus = (px, title, isRightSide) => {
+        drawRoundRect(ctx, px, panelY, panelW, panelH, 8);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.font = `800 12px ${FONT}`;
+        ctx.fillStyle = '#0b1d3a';
+        ctx.fillText(title, px + 14, panelY + 19);
+
+        const bx = px + 18, by = panelY + 36, bw = panelW - 36, bh = 104;
+        drawRoundRect(ctx, bx, by, bw, bh, 12);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#0b1d3a';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        drawRoundRect(ctx, bx + 8, by + 7, bw - 16, 40, 6);
+        ctx.fillStyle = '#1e293b';
+        ctx.fill();
+        for (let i = 1; i <= 4; i++) {
+          const wx = bx + 8 + ((bw - 16) / 5) * i;
+          ctx.beginPath();
+          ctx.moveTo(wx, by + 7);
+          ctx.lineTo(wx, by + 47);
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(bx + 1, by + 49, bw - 2, 4);
+        ctx.fillStyle = '#0b1d3a';
+        ctx.fillRect(bx + 1, by + 53, bw - 2, 16);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(bx + 1, by + 69, bw - 2, 3.5);
+
+        ctx.font = `800 11px ${FONT}`;
+        ctx.fillStyle = '#ffffff';
+        if (isRightSide) {
+          ctx.textAlign = 'left';
+          ctx.fillText('POLICE', bx + 42, by + 61.5);
+          ctx.textAlign = 'right';
+          ctx.fillText('경찰', bx + bw - 54, by + 61.5);
+          ctx.beginPath();
+          ctx.arc(bx + bw - 94, by + 61, 8, 0, Math.PI * 2);
+          ctx.fillStyle = '#facc15';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(bx + bw - 94, by + 61, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#1d4ed8';
+          ctx.fill();
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(bx + bw - 34, by + 9, 24, bh - 12);
+          ctx.strokeRect(bx + bw * 0.42, by + 9, 26, bh - 12);
+        } else {
+          ctx.textAlign = 'left';
+          ctx.fillText('경찰', bx + 48, by + 61.5);
+          ctx.beginPath();
+          ctx.arc(bx + 92, by + 61, 8, 0, Math.PI * 2);
+          ctx.fillStyle = '#facc15';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(bx + 92, by + 61, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#1d4ed8';
+          ctx.fill();
+          ctx.textAlign = 'right';
+          ctx.fillText('POLICE', bx + bw - 42, by + 61.5);
+        }
+
+        const drawCargoBadge = (zoneId, cx, cy, cw, ch) => {
+          const qtySum = getZoneTotalQty('outer', zoneId);
+          drawRoundRect(ctx, cx, cy, cw, ch, 5);
+          ctx.fillStyle = '#fef2f2';
+          ctx.fill();
+          ctx.strokeStyle = qtySum > 0 ? '#facc15' : '#dc2626';
+          ctx.lineWidth = qtySum > 0 ? 2.4 : 1.6;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx + cw / 2, cy + ch / 2, 11, 0, Math.PI * 2);
+          ctx.fillStyle = '#dc2626';
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `800 12px ${FONT}`;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(zoneId, cx + cw / 2, cy + ch / 2 + 0.5);
+        };
+
+        if (isRightSide) drawCargoBadge('1', bx + bw * 0.52, by + 75, 76, 26);
+        else {
+          drawCargoBadge('2', bx + bw * 0.34, by + 75, 68, 26);
+          drawCargoBadge('3', bx + bw * 0.54, by + 75, 68, 26);
+        }
+
+        [bx + bw * 0.22, bx + bw * 0.78].forEach(wx => {
+          ctx.beginPath();
+          ctx.arc(wx, by + bh, 18, 0, Math.PI * 2);
+          ctx.fillStyle = '#1e293b';
+          ctx.fill();
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(wx, by + bh, 8, 0, Math.PI * 2);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fill();
+        });
+      };
+
+      drawSideBus(x + 16, '조수석 측면 (우측) · 적재함 1', true);
+      drawSideBus(x + 16 + panelW + panelGap, '운전석 측면 (좌측) · 적재함 2, 3', false);
+    }
+
+    function generateStatusCanvas(scope = copyScope, withDiagram = includeDiagram) {
+      const timestamp = getTimestamp();
+      const sections = getTargetSections(scope);
+      const scopeLabel = scope === 'all' ? '내·외부 전체' : (currentTab === 'inner' ? '내부 장비' : '외부 장비');
+
+      const grandTypes = sections.reduce((s, sec) => s + sec.items.length, 0);
+      const grandQty = sections.reduce((s, sec) => s + sec.items.reduce((a, x) => a + parseQtyNum(x.qty), 0), 0);
+
+      const W = 960, PAD = 30, INNER_W = W - PAD * 2;
+      const HEADER_H = 94, SUMMARY_H = 62, INNER_DIAG_H = 324, OUTER_DIAG_H = 224;
+      const SEC_HEAD_H = 34, TH_H = 34, FOOTER_H = 40;
+      const FONT = '"Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+
+      const cols = [
+        { label: '구분', width: 96, align: 'center' },
+        { label: '위치', width: 168, align: 'center' },
+        { label: '장비명', width: 274, align: 'left' },
+        { label: '수량', width: 88, align: 'center' },
+        { label: '비고', width: INNER_W - (96 + 168 + 274 + 88), align: 'left' }
+      ];
+
+      const measureCanvas = document.createElement('canvas');
+      const mCtx = measureCanvas.getContext('2d');
+
+      const computedSections = sections.map(sec => {
+        const rows = sec.items.map(item => {
+          const vals = [item.cat || '-', item.zone || '-', item.name || '-', item.qty || '0개', item.note || '-'];
+          const wrapped = vals.map((v, cIdx) => {
+            mCtx.font = cIdx === 2 ? `700 12.5px ${FONT}` : `600 12px ${FONT}`;
+            return wrapCanvasText(mCtx, v, cols[cIdx].width - 18, 2);
+          });
+          const maxLines = Math.max(...wrapped.map(lines => lines.length));
+          return { wrapped, rowH: maxLines > 1 ? 44 : 32 };
+        });
+        return { ...sec, rows };
+      });
+
+      let totalH = PAD + HEADER_H + 14 + SUMMARY_H + 8;
+      computedSections.forEach(sec => {
+        totalH += 18;
+        if (withDiagram) totalH += (sec.key === 'inner' ? INNER_DIAG_H : OUTER_DIAG_H) + 14;
+        totalH += SEC_HEAD_H + TH_H;
+        totalH += sec.rows.length === 0 ? 34 : sec.rows.reduce((s, r) => s + r.rowH, 0);
+      });
+      totalH += 20 + FOOTER_H + PAD;
+
+      const scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = W * scale;
+      canvas.height = totalH * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, totalH);
+      drawRoundRect(ctx, 10, 10, W - 20, totalH - 20, 14);
+      ctx.strokeStyle = '#0b1d3a';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      let y = PAD;
+
+      drawRoundRect(ctx, PAD, y, INNER_W, HEADER_H, 10);
+      ctx.fillStyle = '#0b1d3a';
+      ctx.fill();
+
+      const unitText = `[${appState.unitName}]`;
+      ctx.font = `800 13.5px ${FONT}`;
+      const badgeW = Math.min(280, ctx.measureText(unitText).width + 24);
+      drawRoundRect(ctx, PAD + 18, y + 16, badgeW, 25, 6);
+      ctx.fillStyle = '#facc15';
+      ctx.fill();
+      ctx.fillStyle = '#0b1d3a';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillText(wrapCanvasText(ctx, unitText, badgeW - 14, 1)[0], PAD + 30, y + 29);
+
+      ctx.font = `800 23px ${FONT}`;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('경찰버스 탑재 장비 현황', PAD + 18, y + 65);
+
+      ctx.textAlign = 'right';
+      ctx.font = `700 13px ${FONT}`;
+      ctx.fillStyle = '#fef08a';
+      ctx.fillText(`${scopeLabel}${withDiagram ? ' · 배치도 포함' : ' · 목록 전용'}`, PAD + INNER_W - 18, y + 32);
+      ctx.font = `500 12px ${FONT}`;
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText(`기준일시: ${timestamp}`, PAD + INNER_W - 18, y + 60);
+
+      y += HEADER_H + 14;
+
+      const cardGap = 14, cardW = (INNER_W - cardGap) / 2;
+      drawRoundRect(ctx, PAD, y, cardW, SUMMARY_H, 8);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.font = `700 12px ${FONT}`;
+      ctx.fillStyle = '#64748b';
+      ctx.fillText('총 등록 품목', PAD + 16, y + 20);
+      ctx.font = `800 21px ${FONT}`;
+      ctx.fillStyle = '#0b1d3a';
+      ctx.fillText(`${grandTypes}종`, PAD + 16, y + 44);
+
+      const c2x = PAD + cardW + cardGap;
+      drawRoundRect(ctx, c2x, y, cardW, SUMMARY_H, 8);
+      ctx.fillStyle = '#eff6ff';
+      ctx.fill();
+      ctx.strokeStyle = '#93c5fd';
+      ctx.stroke();
+      ctx.font = `700 12px ${FONT}`;
+      ctx.fillStyle = '#1e40af';
+      ctx.fillText('총 탑재 수량', c2x + 16, y + 20);
+      ctx.font = `800 21px ${FONT}`;
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillText(`${grandQty}개`, c2x + 16, y + 44);
+
+      y += SUMMARY_H + 8;
+
+      computedSections.forEach(sec => {
+        y += 18;
+        if (withDiagram) {
+          if (sec.key === 'inner') {
+            drawInnerDiagramOnCanvas(ctx, PAD, y, INNER_W, INNER_DIAG_H, FONT);
+            y += INNER_DIAG_H + 14;
+          } else {
+            drawOuterDiagramOnCanvas(ctx, PAD, y, INNER_W, OUTER_DIAG_H, FONT);
+            y += OUTER_DIAG_H + 14;
+          }
+        }
+
+        const secQty = sec.items.reduce((s, x) => s + parseQtyNum(x.qty), 0);
+        ctx.textAlign = 'left';
+        ctx.font = `800 15.5px ${FONT}`;
+        ctx.fillStyle = '#0b1d3a';
+        ctx.fillText(`■ ${sec.title} 목록`, PAD, y + 16);
+
+        const subStr = `${sec.items.length}종 · 합계 ${secQty}개`;
+        ctx.font = `700 12px ${FONT}`;
+        const subW = ctx.measureText(subStr).width + 20;
+        drawRoundRect(ctx, PAD + INNER_W - subW, y + 4, subW, 24, 12);
+        ctx.fillStyle = '#eff6ff';
+        ctx.fill();
+        ctx.strokeStyle = '#bfdbfe';
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillText(subStr, PAD + INNER_W - subW / 2, y + 16.5);
+
+        y += SEC_HEAD_H;
+
+        ctx.fillStyle = '#0b1d3a';
+        ctx.fillRect(PAD, y, INNER_W, TH_H);
+        let cx = PAD;
+        ctx.font = `700 12.5px ${FONT}`;
+        ctx.fillStyle = '#ffffff';
+        cols.forEach(col => {
+          ctx.textAlign = 'center';
+          ctx.fillText(col.label, cx + col.width / 2, y + TH_H / 2);
+          ctx.strokeStyle = '#1e3a5f';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(cx, y, col.width, TH_H);
+          cx += col.width;
+        });
+        y += TH_H;
+
+        if (sec.rows.length === 0) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(PAD, y, INNER_W, 34);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.strokeRect(PAD, y, INNER_W, 34);
+          ctx.textAlign = 'center';
+          ctx.font = `500 12px ${FONT}`;
+          ctx.fillStyle = '#64748b';
+          ctx.fillText('등록된 장비가 없습니다.', PAD + INNER_W / 2, y + 17);
+          y += 34;
+        } else {
+          sec.rows.forEach((rowObj, idx) => {
+            const rH = rowObj.rowH;
+            ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+            ctx.fillRect(PAD, y, INNER_W, rH);
+
+            cx = PAD;
+            cols.forEach((col, cIdx) => {
+              ctx.strokeStyle = '#cbd5e1';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(cx, y, col.width, rH);
+
+              if (cIdx === 0) { ctx.font = `700 12px ${FONT}`; ctx.fillStyle = '#334155'; }
+              else if (cIdx === 1) { ctx.font = `800 12px ${FONT}`; ctx.fillStyle = '#0b1d3a'; }
+              else if (cIdx === 2) { ctx.font = `700 12.5px ${FONT}`; ctx.fillStyle = '#0f172a'; }
+              else if (cIdx === 3) { ctx.font = `800 12.5px ${FONT}`; ctx.fillStyle = '#1d4ed8'; }
+              else { ctx.font = `500 11.5px ${FONT}`; ctx.fillStyle = '#475569'; }
+
+              const lines = rowObj.wrapped[cIdx];
+              const lineHeight = 16;
+              const startTextY = y + rH / 2 - ((lines.length - 1) * lineHeight) / 2;
+
+              lines.forEach((lineStr, lIdx) => {
+                const ty = startTextY + lIdx * lineHeight;
+                if (col.align === 'center') {
+                  ctx.textAlign = 'center';
+                  ctx.fillText(lineStr, cx + col.width / 2, ty);
+                } else {
+                  ctx.textAlign = 'left';
+                  ctx.fillText(lineStr, cx + 10, ty);
+                }
+              });
+
+              cx += col.width;
+            });
+            y += rH;
+          });
+        }
+      });
+
+      y += 20;
+      ctx.beginPath();
+      ctx.setLineDash([5, 4]);
+      ctx.moveTo(PAD, y);
+      ctx.lineTo(PAD + INNER_W, y);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.font = `600 11.5px ${FONT}`;
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'left';
+      ctx.fillText('경찰 기동대 스마트 탑재 장비 안내 앱 2.0 (오프라인 생성)', PAD, y + 20);
+      ctx.textAlign = 'right';
+      ctx.fillText(`[${appState.unitName}] · ${timestamp}`, PAD + INNER_W, y + 20);
+
+      return canvas;
+    }
+
+    function isMobileDevice() {
+      try {
+        if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') return navigator.userAgentData.mobile;
+        const ua = navigator.userAgent || '';
+        const isTouchMac = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|SamsungBrowser|Mobile/i.test(ua) || isTouchMac;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function writePngPromiseToClipboard(blobPromise) {
+      if (!blobPromise || !navigator.clipboard || typeof ClipboardItem === 'undefined') return false;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
+        return true;
+      } catch (err) {
+        try {
+          const resolvedBlob = await blobPromise;
+          if (!resolvedBlob) return false;
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': resolvedBlob })]);
+          return true;
+        } catch (fallbackErr) {
+          return false;
+        }
+      }
+    }
+
+    function setImageBanner(type, message) {
+      const banner = document.getElementById('imageStatusBanner');
+      if (!banner) return;
+      banner.className = `status-banner ${type === 'ok' ? 'ok' : 'warn'}`;
+      banner.textContent = message;
+    }
+
+    function createStatusBlobPromise(scope = copyScope, withDiagram = includeDiagram) {
+      return new Promise((resolve, reject) => {
+        try {
+          const canvas = generateStatusCanvas(scope, withDiagram);
+          lastGeneratedDataUrl = canvas.toDataURL('image/png');
+          canvas.toBlob((blob) => {
+            if (blob) { lastGeneratedBlob = blob; resolve(blob); }
+            else reject(new Error('PNG 이미지 변환 실패'));
+          }, 'image/png');
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function regeneratePreviewImage() {
+      try {
+        const mobile = isMobileDevice();
+        const blobPromise = createStatusBlobPromise(copyScope, includeDiagram);
+        const copyPromise = !mobile ? writePngPromiseToClipboard(blobPromise) : Promise.resolve(false);
+        await blobPromise;
+        document.getElementById('generatedImg').src = lastGeneratedDataUrl;
+
+        if (mobile) {
+          setImageBanner('ok', '✅ 현황표 이미지가 생성되었습니다! 아래 [📤 바로 공유] 또는 [💾 이미지 저장]을 이용해 주세요.');
+        } else {
+          const copied = await copyPromise;
+          setImageBanner(copied ? 'ok' : 'warn', copied
+            ? '✅ 현황표 이미지가 복사되었습니다! (Ctrl+V로 붙여넣기)'
+            : 'ℹ️ 이 브라우저에서는 이미지 복사를 지원하지 않습니다. [💾 이미지 저장]을 이용해 주세요.');
+        }
+      } catch (err) {}
+    }
+
+    async function copyImageSummary() {
+      const btn = document.getElementById('imageCopyBtn');
+      const prev = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '⏳ 생성 중...';
+
+      try {
+        const mobile = isMobileDevice();
+        const blobPromise = createStatusBlobPromise(copyScope, includeDiagram);
+        const copyPromise = !mobile ? writePngPromiseToClipboard(blobPromise) : Promise.resolve(false);
+
+        await blobPromise;
+        document.getElementById('generatedImg').src = lastGeneratedDataUrl;
+        const modalCheck = document.getElementById('modalIncludeDiagramCheck');
+        if (modalCheck) modalCheck.checked = includeDiagram;
+
+        if (mobile) {
+          setImageBanner('ok', '✅ 현황표 이미지가 생성되었습니다! 아래 [📤 바로 공유] 또는 [💾 이미지 저장]을 이용해 주세요.');
+          document.getElementById('imagePreviewModal').classList.add('open');
+          showToast('현황표 이미지가 생성되었습니다!');
+        } else {
+          const copied = await copyPromise;
+          setImageBanner(copied ? 'ok' : 'warn', copied
+            ? '✅ 현황표 이미지가 복사되었습니다! (Ctrl+V로 붙여넣기)'
+            : 'ℹ️ 이 브라우저에서는 이미지 복사를 지원하지 않습니다. [💾 이미지 저장]을 이용해 주세요.');
+          document.getElementById('imagePreviewModal').classList.add('open');
+          showToast(copied ? '현황표 이미지가 복사되었습니다!' : '현황표 이미지가 생성되었습니다!');
+        }
+      } catch (err) {
+        showToast('이미지 생성 중 오류가 발생했습니다');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = prev;
+      }
+    }
+
+    async function shareGeneratedImage() {
+      try {
+        let blob = lastGeneratedBlob;
+        if (!blob) {
+          blob = await createStatusBlobPromise(copyScope, includeDiagram);
+          document.getElementById('generatedImg').src = lastGeneratedDataUrl;
+        }
+        if (!blob || typeof File === 'undefined') {
+          const msg = '이 브라우저에서는 바로 공유를 지원하지 않습니다. [💾 이미지 저장]을 이용해 주세요.';
+          setImageBanner('warn', `ℹ️ ${msg}`);
+          showToast(msg);
+          return;
+        }
+
+        const safeUnit = (appState.unitName || '0기_00제대').replace(/[\\/:*?"<>|]/g, '_');
+        const file = new File([blob], `[${safeUnit}]_탑재장비현황.png`, { type: 'image/png' });
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `[${appState.unitName}] 경찰버스 탑재 장비 현황`,
+            text: `[${appState.unitName}] 경찰버스 탑재 장비 현황 (${getTimestamp()})`
+          });
+          setImageBanner('ok', '✅ 현황표 이미지 공유를 완료했습니다.');
+          showToast('📤 현황표 이미지를 공유했습니다');
+        } else {
+          const msg = '이 브라우저에서는 바로 공유를 지원하지 않습니다. [📋 이미지 복사] 또는 [💾 이미지 저장]을 이용해 주세요.';
+          setImageBanner('warn', `ℹ️ ${msg}`);
+          showToast(msg);
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        const msg = '이 브라우저에서는 바로 공유를 지원하지 않습니다. [💾 이미지 저장]을 이용해 주세요.';
+        setImageBanner('warn', `ℹ️ ${msg}`);
+        showToast(msg);
+      }
+    }
+
+    async function retryCopyImage() {
+      const mobile = isMobileDevice();
+      const blobPromise = lastGeneratedBlob ? Promise.resolve(lastGeneratedBlob) : createStatusBlobPromise(copyScope, includeDiagram);
+      const copied = await writePngPromiseToClipboard(blobPromise);
+
+      if (copied) {
+        const msg = mobile
+          ? '클립보드 복사를 요청했습니다. 안 되면 [📤 바로 공유]를 이용해 주세요.'
+          : '현황표 이미지가 클립보드에 복사되었습니다!';
+        setImageBanner(mobile ? 'warn' : 'ok', (mobile ? 'ℹ️ ' : '✅ ') + msg);
+        showToast(msg);
+      } else {
+        const msg = '이 브라우저에서는 이미지 복사를 지원하지 않습니다. [📤 바로 공유] 또는 [💾 이미지 저장]을 이용해 주세요.';
+        setImageBanner('warn', `ℹ️ ${msg}`);
+        showToast(msg);
+      }
+    }
+
+    function downloadGeneratedImage() {
+      if (!lastGeneratedDataUrl) return;
+      const safeUnit = (appState.unitName || '0기_00제대').replace(/[\\/:*?"<>|]/g, '_');
+      const a = document.createElement('a');
+      a.download = `[${safeUnit}]_탑재장비현황.png`;
+      a.href = lastGeneratedDataUrl;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('💾 현황표 이미지(PNG)가 저장되었습니다');
+    }
+
+    function closeImagePreviewModal() {
+      document.getElementById('imagePreviewModal').classList.remove('open');
+    }
+
+    // ==================== 3. 🔗 공유 링크 & 일괄 동기화 ====================
+    function utf8ToBase64Url(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64UrlToUtf8(b64u) {
+      let b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4 !== 0) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function encodeSyncToken(stateObj, timestamp) {
+      const payload = {
+        v: 1,
+        u: stateObj.unitName || '0기 00제대',
+        t: timestamp || getTimestamp(),
+        d: {
+          inner: (stateObj.inner || []).map(x => [x.cat, x.zone, x.name, x.qty, x.note || '']),
+          outer: (stateObj.outer || []).map(x => [x.cat, x.zone, x.name, x.qty, x.note || ''])
+        }
+      };
+      return utf8ToBase64Url(JSON.stringify(payload));
+    }
+
+    function decodeSyncPayload(rawInput) {
+      if (!rawInput || typeof rawInput !== 'string') return null;
+      let token = rawInput.trim();
+      const urlMatch = token.match(/[#?&]sync=([A-Za-z0-9\-_]+)/);
+      if (urlMatch) token = urlMatch[1];
+      else {
+        const codeMatch = token.match(/PB1:([A-Za-z0-9\-_]+)/);
+        token = codeMatch ? codeMatch[1] : token.replace(/\s+/g, '');
+      }
+      if (!token || token.length < 10) return null;
+
+      try {
+        const data = JSON.parse(base64UrlToUtf8(token));
+        const innerRaw = (data && data.d && Array.isArray(data.d.inner)) ? data.d.inner : (Array.isArray(data.i) ? data.i : null);
+        const outerRaw = (data && data.d && Array.isArray(data.d.outer)) ? data.d.outer : (Array.isArray(data.o) ? data.o : null);
+        if (!innerRaw || !outerRaw) return null;
+
+        const baseId = Date.now();
+        return {
+          unitName: String(data.u || '0기 00제대').trim(),
+          sharedAt: String(data.t || '일시 미상'),
+          inner: innerRaw.map((row, idx) => ({
+            id: baseId + idx + 1,
+            cat: String(row[0] || '일반장비'),
+            zone: String(row[1] || ''),
+            name: String(row[2] || ''),
+            qty: normalizeQtyString(row[3]),
+            note: String(row[4] || '')
+          })),
+          outer: outerRaw.map((row, idx) => ({
+            id: baseId + 10000 + idx + 1,
+            cat: String(row[0] || '일반장비'),
+            zone: String(row[1] || ''),
+            name: String(row[2] || ''),
+            qty: normalizeQtyString(row[3]),
+            note: String(row[4] || '')
+          }))
+        };
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function isLocalOrSandbox() {
+      try {
+        const p = window.location.protocol;
+        return p === 'file:' || p === 'about:' || p === 'data:' || p === 'blob:' || window.location.href.includes('srcdoc');
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function getCleanBaseUrl() {
+      try {
+        const u = new URL(window.location.href);
+        u.hash = '';
+        u.searchParams.delete('sync');
+        return u.toString();
+      } catch (e) {
+        return window.location.href.split('#')[0].split('?')[0];
+      }
+    }
+
+    function openShareModal(tab = 'send') {
+      const timestamp = getTimestamp();
+      const token = encodeSyncToken(appState, timestamp);
+      const url = `${getCleanBaseUrl()}#sync=${token}`;
+      const code = `${SYNC_PREFIX}${token}`;
+      currentSharePayload = { url, code, timestamp };
+
+      document.getElementById('shareSummaryUnit').textContent = `[${appState.unitName}]`;
+      document.getElementById('shareSummaryInner').textContent = `${appState.inner.length}종`;
+      document.getElementById('shareSummaryOuter').textContent = `${appState.outer.length}종`;
+      document.getElementById('shareUrlOutput').value = url;
+      document.getElementById('manualSyncInput').value = '';
+      document.getElementById('localEnvNote').style.display = isLocalOrSandbox() ? 'block' : 'none';
+
+      switchShareTab(tab);
+      document.getElementById('shareModal').classList.add('open');
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareModal').classList.remove('open');
+    }
+
+    function switchShareTab(tab) {
+      const isSend = tab === 'send';
+      document.getElementById('shareTabSend').classList.toggle('active', isSend);
+      document.getElementById('shareTabRecv').classList.toggle('active', !isSend);
+      document.getElementById('shareSendPanel').style.display = isSend ? 'flex' : 'none';
+      document.getElementById('shareRecvPanel').style.display = isSend ? 'none' : 'flex';
+      if (!isSend) setTimeout(() => document.getElementById('manualSyncInput').focus(), 50);
+    }
+
+    function copyShareLinkMessage() {
+      const innerSum = appState.inner.reduce((s, x) => s + parseQtyNum(x.qty), 0);
+      const outerSum = appState.outer.reduce((s, x) => s + parseQtyNum(x.qty), 0);
+      const msg =
+        `🚌 [${appState.unitName}] 경찰버스 탑재 장비 최신 현황 공유\n` +
+        `• 기준일시: ${currentSharePayload.timestamp}\n` +
+        `• 탑재현황: 내부 ${appState.inner.length}종(${innerSum}개) / 외부 ${appState.outer.length}종(${outerSum}개)\n\n` +
+        `👇 아래 링크를 눌러 최신 현황으로 덮어쓰기 하세요.\n` +
+        `${currentSharePayload.url}`;
+
+      showToast(copyTextFallback(msg) ? '🔗 카톡 공유용 링크가 복사되었습니다' : '링크 복사에 실패했습니다');
+    }
+
+    function copySyncCodeOnly() {
+      showToast(copyTextFallback(currentSharePayload.code) ? '🔑 동기화 코드가 복사되었습니다' : '코드 복사에 실패했습니다');
+    }
+
+    function parseManualSyncInput() {
+      const raw = document.getElementById('manualSyncInput').value.trim();
+      if (!raw) {
+        showToast('공유 링크 또는 동기화 코드를 입력해 주세요');
+        return;
+      }
+      const decoded = decodeSyncPayload(raw);
+      if (!decoded) {
+        showToast('올바른 공유 링크나 동기화 코드가 아닙니다');
+        return;
+      }
+      closeShareModal();
+      openIncomingSyncModal(decoded);
+    }
+
+    function openIncomingSyncModal(decoded) {
+      pendingIncomingSync = decoded;
+      const inSum = decoded.inner.reduce((s, x) => s + parseQtyNum(x.qty), 0);
+      const outSum = decoded.outer.reduce((s, x) => s + parseQtyNum(x.qty), 0);
+      document.getElementById('incomingUnit').textContent = `[${decoded.unitName}]`;
+      document.getElementById('incomingTime').textContent = decoded.sharedAt;
+      document.getElementById('incomingInner').textContent = `${decoded.inner.length}종 (${inSum}개)`;
+      document.getElementById('incomingOuter').textContent = `${decoded.outer.length}종 (${outSum}개)`;
+      document.getElementById('incomingSyncModal').classList.add('open');
+    }
+
+    function clearSyncHash() {
+      try {
+        const u = new URL(window.location.href);
+        if (u.hash.includes('sync=')) {
+          u.hash = '';
+          window.history.replaceState(null, '', u.toString());
+        }
+      } catch (e) {}
+    }
+
+    function applyIncomingSync() {
+      if (!pendingIncomingSync) return;
+      appState = {
+        unitName: pendingIncomingSync.unitName,
+        inner: pendingIncomingSync.inner,
+        outer: pendingIncomingSync.outer
+      };
+      selectedZone = 'ALL';
+      selectedCategory = 'ALL';
+      clearSearch();
+      saveState(false);
+      clearSyncHash();
+      const unit = appState.unitName;
+      pendingIncomingSync = null;
+      document.getElementById('incomingSyncModal').classList.remove('open');
+      renderAll();
+      showToast(`✅ [${unit}] 최신 현황으로 덮어씌웠습니다`);
+    }
+
+    function cancelIncomingSync() {
+      pendingIncomingSync = null;
+      document.getElementById('incomingSyncModal').classList.remove('open');
+      clearSyncHash();
+      showToast('취소되었습니다. 기존 데이터를 유지합니다');
+    }
+
+    function checkUrlSyncOnLoad() {
+      if (!isUnlocked) return;
+      try {
+        const hash = window.location.hash || '';
+        const match = hash.match(/[#&]sync=([A-Za-z0-9\-_]+)/);
+        if (match && match[1]) {
+          const decoded = decodeSyncPayload(match[1]);
+          if (decoded) openIncomingSyncModal(decoded);
+        }
+      } catch (err) {}
+    }
+
+    ['helpModal', 'unitModal', 'addModal', 'shareModal', 'imagePreviewModal', 'confirmModal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', (e) => { if (e.target === el) el.classList.remove('open'); });
+    });
+
+    window.addEventListener('hashchange', checkUrlSyncOnLoad);
+    window.addEventListener('DOMContentLoaded', () => {
+      applyUiPrefs();
+      renderAll();
+      initAuth();
+    });
+  </script>
+</body>
+</html>
